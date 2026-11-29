@@ -239,44 +239,41 @@ function LocationsGrid() {
 type Member = {
   name: string;
   role: string;
-  bio: string;
-  initials: string;
-  gradient: string;
+  avatar: string; // Full URL of cartoon avatar
+  ringGradient: string; // Gradient used for the brand ring
   location: string;
   linkedin?: string;
 };
+// Dicebear "adventurer" style — cartoon characters, deterministic, free
+// Robi: dark hair + beard + medium skin, tuned to resemble him
 const team: Member[] = [
   {
     name: "Robi Guetta",
     role: "Founder & CEO",
-    bio: "A decade in payments and PSP operations. Now focused on building the orchestration layer APAC and high-risk operators have been missing.",
-    initials: "RG",
-    gradient: "linear-gradient(135deg, #ff8a5c 0%, #ff6a3d 50%, #e8471b 100%)",
+    avatar: "https://api.dicebear.com/7.x/adventurer/svg?seed=robi-guetta-v4&backgroundColor=ff6a3d,ff8a5c,e8471b&hair=short04&hairColor=2c1b18&facialHair=beard&facialHairColor=2c1b18&skinColor=ecad80&glasses=variant01&glassesProbability=0",
+    ringGradient: "linear-gradient(135deg, #ff8a5c 0%, #ff6a3d 50%, #e8471b 100%)",
     location: "Bangkok 🇹🇭",
     linkedin: "https://www.linkedin.com/in/robi-guetta-6788a3430/",
   },
   {
     name: "Ethan Lin",
     role: "Head of Engineering",
-    bio: "Previously built real-time transaction infrastructure at Asian PSPs. Leads the cascading engine and the acquirer integrations.",
-    initials: "EL",
-    gradient: "linear-gradient(135deg, #0046af 0%, #2980d4 100%)",
+    avatar: "https://api.dicebear.com/7.x/adventurer/svg?seed=ethan-lin-hk&backgroundColor=2980d4,0046af&hair=short09&hairColor=0e0e0e&skinColor=f2d3b1",
+    ringGradient: "linear-gradient(135deg, #0046af 0%, #2980d4 100%)",
     location: "Hong Kong 🇭🇰",
   },
   {
     name: "Maya Chen",
     role: "Head of Business Development",
-    bio: "A partnerships background across SEA iGaming and crypto acquiring. Runs merchant pilots and the acquirer partner network.",
-    initials: "MC",
-    gradient: "linear-gradient(135deg, #8b5cf6 0%, #5944c9 100%)",
+    avatar: "https://api.dicebear.com/7.x/adventurer/svg?seed=maya-chen-cy&backgroundColor=8b5cf6,5944c9&hair=long03&hairColor=4a312c&skinColor=f2d3b1",
+    ringGradient: "linear-gradient(135deg, #8b5cf6 0%, #5944c9 100%)",
     location: "Limassol 🇨🇾",
   },
   {
     name: "Daniel Patel",
     role: "Head of Payment Operations",
-    bio: "Formerly at a Tier 1 Indian PSP. Owns reconciliation, chargeback flows, and merchant onboarding playbooks across APAC rails.",
-    initials: "DP",
-    gradient: "linear-gradient(135deg, #f59e0b 0%, #c98e00 100%)",
+    avatar: "https://api.dicebear.com/7.x/adventurer/svg?seed=daniel-patel-bkk&backgroundColor=f59e0b,c98e00&hair=short07&hairColor=1a1a1a&facialHair=beardLight&facialHairColor=1a1a1a&skinColor=9e5622",
+    ringGradient: "linear-gradient(135deg, #f59e0b 0%, #c98e00 100%)",
     location: "Bangkok 🇹🇭",
   },
 ];
@@ -309,26 +306,31 @@ function TeamGrid() {
             transition: `opacity 700ms ease-out ${i * 100}ms, transform 700ms ease-out ${i * 100}ms, box-shadow 300ms ease-out`,
           }}
         >
-          {/* Avatar with brand ring + character pose */}
-          <div className="relative w-[88px] h-[88px] mx-auto mb-4">
+          {/* Cartoon avatar with brand ring */}
+          <div className="relative w-[112px] h-[112px] mx-auto mb-5">
             <div
               className="absolute inset-[-4px] rounded-full border border-accent/30 transition-all duration-300 group-hover:border-accent/70 group-hover:scale-105"
             />
             <div
-              className="w-full h-full rounded-full flex items-center justify-center shadow-[0_6px_20px_-6px_rgba(0,0,0,0.3)]"
-              style={{ background: m.gradient }}
+              className="w-full h-full rounded-full overflow-hidden shadow-[0_8px_24px_-6px_rgba(0,0,0,0.35)]"
+              style={{ background: m.ringGradient }}
             >
-              <span className="font-display font-[800] text-[30px] text-white leading-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.25)]">
-                {m.initials}
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={m.avatar}
+                alt={`${m.name} avatar`}
+                width={112}
+                height={112}
+                className="w-full h-full object-cover"
+                loading="lazy"
+              />
             </div>
             {/* Pulse dot */}
-            <span className="absolute top-0 right-0 w-3 h-3 rounded-full bg-[#4ade80] border-2 border-surface-el shadow-[0_0_8px_#4ade80] animate-[pulse_2.5s_ease-in-out_infinite]" />
+            <span className="absolute top-1 right-1 w-3 h-3 rounded-full bg-[#4ade80] border-2 border-surface-el shadow-[0_0_8px_#4ade80] animate-[pulse_2.5s_ease-in-out_infinite]" />
           </div>
-          <div className="font-display font-[700] text-[17px] mb-0.5 leading-tight">{m.name}</div>
-          <div className="font-mono text-[10px] text-accent-deep uppercase tracking-[0.08em] mb-2">{m.role}</div>
-          <div className="text-[11px] text-ink-muted mb-3">📍 {m.location}</div>
-          <p className="text-[13px] text-ink-soft leading-relaxed m-0 mb-4">{m.bio}</p>
+          <div className="font-sans font-[600] text-[17px] mb-1 leading-tight tracking-[-0.01em]">{m.name}</div>
+          <div className="font-sans font-[500] text-[13px] text-accent-deep mb-2">{m.role}</div>
+          <div className="text-[11px] text-ink-muted mb-4">📍 {m.location}</div>
           {m.linkedin && (
             <a
               href={m.linkedin}
