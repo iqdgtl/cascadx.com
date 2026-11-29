@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
@@ -6,8 +7,8 @@ import PageHero from "@/components/PageHero";
 import PageSection, { ShowcaseCard } from "@/components/PageSection";
 
 export const metadata: Metadata = {
-  title: "Who We Are — CascadX",
-  description: "CascadX was built by payment operators who watched approval rates drop because the tools weren't fast enough. Meet the team behind AI-powered cascading.",
+  title: "About · The Founder's Story — CascadX",
+  description: "Built in Bangkok by a solo founder for the APAC operators the big networks ignore. The story of why CascadX exists and what we're building.",
   alternates: { canonical: "/about" },
 };
 
@@ -21,106 +22,136 @@ const TransparencyIcon = () => (
     <rect x="4" y="4" width="32" height="32" rx="6" /><path d="M12 20h16M20 12v16" />
   </svg>
 );
-const IntelligenceIcon = () => (
+const GuardrailsIcon = () => (
   <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="#ff6a3d" strokeWidth="1.5" strokeLinecap="round">
     <circle cx="20" cy="16" r="8" /><path d="M8 36c0-6.6 5.4-12 12-12s12 5.4 12 12" /><circle cx="20" cy="16" r="3" fill="#ff6a3d" stroke="none" />
   </svg>
 );
-const GlobalIcon = () => (
+const ApacIcon = () => (
   <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="#ff6a3d" strokeWidth="1.5" strokeLinecap="round">
     <circle cx="20" cy="20" r="16" /><ellipse cx="20" cy="20" rx="8" ry="16" /><path d="M4 20h32M6 12h28M6 28h28" />
   </svg>
 );
 
-const milestones = [
-  { year: "2024", event: "Founded by a team of payments operators and ML engineers." },
-  { year: "2024", event: "First AI Copilot prototype — natural language queries on live payment data." },
-  { year: "2025", event: "Cascading Engine v1 — real-time failover across multi-PSP stacks." },
-  { year: "2025", event: "Signals & Forecasting — predictive anomaly detection across 30+ dimensions." },
-  { year: "2026", event: "Limited early access. 1,000+ PSPs connected. Open for pilots." },
-];
+const LinkedInIcon = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect x="2" y="9" width="4" height="12" />
+    <circle cx="4" cy="4" r="2" />
+  </svg>
+);
+
+const EmailIcon = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="M3 7l9 6 9-6" />
+  </svg>
+);
 
 export default function AboutPage() {
   return (
     <>
       <Nav />
       <PageHero
-        eyebrow="About Us · Who We Are"
-        title="Payments built by operators, for operators."
-        subtitle="We spent years watching approval rates drop because the tools weren't fast enough, smart enough, or connected enough. So we built the platform we wished we had."
+        eyebrow="About · The Founder's Story"
+        title={<>Built in Bangkok for the operators the big networks <em className="not-italic text-accent">ignore</em>.</>}
+        subtitle="I'm Robi — solo founder, long-time payments guy. I moved to Bangkok to be closer to the APAC operators I'm trying to help. Here's what CascadX is and why I'm building it."
         robotVariant="waving"
         robotSize={80}
       />
 
       {/* Mission */}
-      <PageSection variant="feature" kicker="Our Mission" icon={<MissionIcon />} title="Turn every decline into a decision.">
-        <p className="text-ink-soft leading-relaxed max-w-[600px] mx-auto">
-          Every declined transaction is a question the system should have answered differently. CascadX exists to ensure that
-          when a provider says no, there&apos;s always a smarter path to yes — chosen in milliseconds, by an AI that
-          never stops learning from your data.
+      <PageSection variant="feature" kicker="Mission" icon={<MissionIcon />} title="Turn every decline into a decision.">
+        <p className="text-ink-soft leading-relaxed max-w-[620px] mx-auto">
+          Every declined transaction is a question the system should have answered differently.
+          CascadX exists so that when one acquirer says no, there&apos;s always a smarter path to yes —
+          chosen in milliseconds, across 1,000+ acquirers worldwide.
         </p>
       </PageSection>
 
-      {/* Story */}
-      <PageSection variant="split" kicker="Our Story" title="Payments are too complex for static rules." alt>
-        <div className="space-y-5 text-ink-soft leading-relaxed">
+      {/* Story — real, no fake milestones */}
+      <PageSection variant="feature" kicker="Story" title="I built CascadX because I watched the revenue walk out the door." alt>
+        <div className="space-y-5 text-ink-soft leading-relaxed max-w-[680px] mx-auto text-left">
           <p>
-            Every PSP behaves differently depending on the card, the country, the issuer, the time of day.
-            Static routing rules can&apos;t keep up. By the time your team spots a decline spike, you&apos;ve
-            already lost revenue.
+            I spent years inside payments — first running ops, then advising APAC operators
+            trying to figure out why their approval rates were stuck in the 60s and 70s while
+            US-based competitors sat comfortably above 85%.
           </p>
           <p>
-            CascadX was born from a simple idea: what if an AI could watch your entire payment surface in real
-            time, predict where approvals are about to drop, and reroute transactions before the damage is done?
+            The gap wasn&apos;t fraud. It wasn&apos;t risk appetite. It was routing. Every acquirer
+            behaves differently depending on the card, the issuer, the BIN, the time of day. By the
+            time your ops team spots a decline spike, you&apos;ve already lost the revenue.
           </p>
-          <div className="mt-8 space-y-0">
-            {milestones.map((m, i) => (
-              <div key={i} className="flex gap-5 py-4 border-t border-line">
-                <span className="font-mono text-sm text-accent-deep font-medium shrink-0 w-12">{m.year}</span>
-                <p className="m-0 text-sm text-ink-soft leading-relaxed">{m.event}</p>
-              </div>
-            ))}
-          </div>
+          <p>
+            So I moved to Bangkok to be closer to the operators I kept hearing from, and started
+            building the platform I wished existed: real-time AI orchestration that cascades every
+            transaction across 1,000+ acquirers until it finds the one that says yes.
+          </p>
+          <p className="text-ink">
+            <strong>CascadX is early.</strong> We&apos;re running pilots in late 2026, and I&apos;m talking to
+            Tier 2 operators in Thailand, Vietnam and the Philippines every week. The thesis is clear.
+            The pain is real. The tech works. Now I&apos;m scaling.
+          </p>
         </div>
       </PageSection>
 
       {/* Values */}
-      <PageSection variant="showcase" kicker="What We Believe" title={<>Principles that shape <em className="not-italic font-[700] text-accent-deep">every</em> decision.</>}>
-        <ShowcaseCard icon={<TransparencyIcon />} title="Transparency by default" description="Every routing decision is logged, explained, and auditable. No black boxes. No surprises." />
-        <ShowcaseCard icon={<IntelligenceIcon />} title="AI with guardrails" description="Our models recommend and draft. Your team approves and executes. Human oversight is built into every action." />
-        <ShowcaseCard icon={<GlobalIcon />} title="Global from day one" description="1,000+ PSPs across every geography. From Stripe to Alipay, from Klarna to PIX — one API, infinite reach." />
+      <PageSection variant="showcase" kicker="What I believe" title={<>Principles that shape <em className="not-italic font-[700] text-accent-deep">every</em> decision.</>}>
+        <ShowcaseCard icon={<TransparencyIcon />} title="Transparency by default" description="Every routing decision is logged, explained, and auditable. No black boxes. If I can't explain why a transaction cascaded a certain way, I shouldn't be running this." />
+        <ShowcaseCard icon={<GuardrailsIcon />} title="AI with guardrails" description="The models recommend and draft. Your team approves and executes. Human oversight is built into every action — because payment ops is too consequential to delegate blindly." />
+        <ShowcaseCard icon={<ApacIcon />} title="APAC-first" description="The big orchestration platforms chase US and EU merchants and route everything through Stripe and Adyen. CascadX is built for the markets they treat as an afterthought: QRIS, PromptPay, GCash, DANA, UPI, WeChat, Alipay." />
       </PageSection>
 
-      {/* Team */}
-      <PageSection variant="feature" kicker="The Team" title="Operators who build." alt>
+      {/* Founder — just me, no fake team */}
+      <PageSection variant="feature" kicker="The Founder" title="Just me, for now." alt>
         <p className="text-ink-soft leading-relaxed max-w-[600px] mx-auto mb-12">
-          We&apos;re a team of payment operators, ML engineers, and product thinkers who&apos;ve spent decades inside
-          the payment stack. We know the pain because we&apos;ve lived it.
+          I&apos;m a solo founder. No marketing team to polish this up. No fake headshots. Just the
+          person building it — reachable, direct, and happy to answer honest questions about payments,
+          APAC, or what we can do for you.
         </p>
-        {/* TODO: replace gradient avatars with real team photos when available */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-[900px] mx-auto">
-          {([
-            { name: "Daniel Reyes", initials: "DR", role: "Founder & CEO", bio: "15 years in payment operations across LATAM and Europe.", gradient: "from-accent to-accent-deep" },
-            { name: "Anya Volkov", initials: "AV", role: "Chief Technology Officer", bio: "Ex-Adyen. Built routing engines processing $2B+ monthly.", gradient: "from-[#8b5cf6] to-[#5944c9]" },
-            { name: "Marcus Chen", initials: "MC", role: "VP of Engineering", bio: "Distributed systems at scale. Previously Stripe and Cloudflare.", gradient: "from-[#f97066] to-[#d44a1f]" },
-            { name: "Sofia Almeida", initials: "SA", role: "Head of AI & Data", bio: "ML researcher turned payments operator. PhD in reinforcement learning.", gradient: "from-[#f59e0b] to-[#c98e00]" },
-            { name: "Tomás Becker", initials: "TB", role: "Head of Partnerships", bio: "Built PSP networks across 40+ markets. Speaks five languages.", gradient: "from-[#4e9eff] to-[#2980d4]" },
-            { name: "Lila Okonkwo", initials: "LO", role: "Head of Customer Success", bio: "Scaled support orgs at two fintech unicorns. Operator-first mindset.", gradient: "from-[#4ade80] to-[#16a34a]" },
-          ]).map((member) => (
-            <div key={member.name} className="bg-surface-el border border-line rounded-[var(--radius-lg)] p-6 text-center shadow-[0_1px_0_rgba(26,15,10,0.08)_inset,0_20px_40px_-20px_rgba(0,0,0,0.3)] transition-all duration-250 hover:-translate-y-[3px] hover:shadow-[0_1px_0_rgba(26,15,10,0.08)_inset,0_24px_48px_-16px_rgba(0,0,0,0.4)]">
-              {/* Avatar with gradient + initials + terracotta ring */}
-              <div className="relative w-20 h-20 mx-auto mb-4">
-                <div className="absolute inset-[-3px] rounded-full border border-accent/30 transition-all duration-250 group-hover:border-accent/60" />
-                <div className={`w-full h-full rounded-full bg-gradient-to-br ${member.gradient} flex items-center justify-center`}>
-                  <span className="font-display font-[700] text-[28px] text-white leading-none">{member.initials}</span>
-                </div>
-              </div>
-              <div className="font-display font-[600] text-base mb-0.5">{member.name}</div>
-              <div className="font-mono text-[11px] text-accent-deep uppercase tracking-[0.06em] mb-3">{member.role}</div>
-              <p className="text-sm text-ink-muted leading-relaxed m-0">{member.bio}</p>
+
+        <div className="max-w-[460px] mx-auto bg-surface-el border border-line rounded-[var(--radius-lg)] p-8 text-center shadow-[0_1px_0_rgba(26,15,10,0.08)_inset,0_24px_48px_-20px_rgba(0,0,0,0.3)]">
+          {/* Avatar with brand gradient + initials */}
+          <div className="relative w-[96px] h-[96px] mx-auto mb-5">
+            <div className="absolute inset-[-3px] rounded-full border border-accent/40" />
+            <div className="w-full h-full rounded-full bg-gradient-to-br from-[#ff8a5c] via-[#ff6a3d] to-[#e8471b] flex items-center justify-center shadow-[0_8px_24px_-8px_rgba(255,106,61,0.5)]">
+              <span className="font-display font-[700] text-[36px] text-white leading-none">RG</span>
             </div>
-          ))}
+          </div>
+
+          <div className="font-display font-[700] text-[22px] mb-1">Robi Guetta</div>
+          <div className="font-mono text-[11px] text-accent-deep uppercase tracking-[0.08em] mb-2">Founder · Bangkok</div>
+          <p className="text-sm text-ink-muted leading-relaxed m-0 mb-6">
+            Payments operator turned builder. Years inside PSP, acquiring, and routing. Moved to Bangkok to build what the APAC market needs.
+          </p>
+
+          <div className="flex items-center justify-center gap-4 pt-5 border-t border-line">
+            <a
+              href="https://www.linkedin.com/in/robi-guetta-6788a3430/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Robi Guetta on LinkedIn"
+              className="flex items-center gap-2 text-ink-soft hover:text-accent transition-colors duration-200"
+            >
+              <LinkedInIcon />
+              <span className="text-sm font-medium">LinkedIn</span>
+            </a>
+            <span className="text-line-strong">·</span>
+            <a
+              href="mailto:hello@cascadx.com"
+              aria-label="Email Robi"
+              className="flex items-center gap-2 text-ink-soft hover:text-accent transition-colors duration-200"
+            >
+              <EmailIcon />
+              <span className="text-sm font-medium">hello@cascadx.com</span>
+            </a>
+          </div>
         </div>
+
+        <p className="text-ink-muted text-sm max-w-[500px] mx-auto mt-10">
+          <strong className="text-ink">Hiring:</strong> engineering and BD. If you ship payments infra
+          or know APAC operators, <Link href="/contact" className="text-accent hover:text-accent-deep underline underline-offset-4">let&apos;s talk</Link>.
+        </p>
       </PageSection>
 
       <CTA />
