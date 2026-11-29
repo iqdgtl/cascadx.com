@@ -250,7 +250,7 @@ const team: Member[] = [
   {
     name: "Robi Guetta",
     role: "Founder & CEO",
-    avatar: "https://api.dicebear.com/7.x/personas/svg?seed=robi-guetta-ceo&backgroundColor=ff6a3d,ff8a5c&hair=shortCurly&hairColor=2c1b18&facialHair=beardMustache&skinColor=d08b5b",
+    avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=robi-guetta-ceo-v2&backgroundColor=ff6a3d,ff8a5c&beard=variant03&beardProbability=100",
     ringGradient: "linear-gradient(135deg, #ff8a5c 0%, #ff6a3d 50%, #e8471b 100%)",
     location: "Bangkok 🇹🇭",
     linkedin: "https://www.linkedin.com/in/robi-guetta-6788a3430/",
@@ -258,21 +258,21 @@ const team: Member[] = [
   {
     name: "Ethan Lin",
     role: "Head of Engineering",
-    avatar: "https://api.dicebear.com/7.x/personas/svg?seed=ethan-lin-eng&backgroundColor=2980d4,0046af&hair=shortCombover&hairColor=0e0e0e&skinColor=e5a07e",
+    avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=ethan-lin-eng-v2&backgroundColor=2980d4,0046af&beardProbability=0",
     ringGradient: "linear-gradient(135deg, #0046af 0%, #2980d4 100%)",
     location: "Hong Kong 🇭🇰",
   },
   {
     name: "Maya Chen",
     role: "Head of Business Development",
-    avatar: "https://api.dicebear.com/7.x/personas/svg?seed=maya-chen-bd&backgroundColor=8b5cf6,5944c9&hair=bunUndercut&hairColor=4a312c&skinColor=e5a07e",
+    avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=maya-chen-bd-v3&backgroundColor=8b5cf6,5944c9&beardProbability=0",
     ringGradient: "linear-gradient(135deg, #8b5cf6 0%, #5944c9 100%)",
     location: "Limassol 🇨🇾",
   },
   {
     name: "Daniel Patel",
     role: "Head of Payment Operations",
-    avatar: "https://api.dicebear.com/7.x/personas/svg?seed=daniel-patel-ops&backgroundColor=f59e0b,c98e00&hair=shortCombover&hairColor=1a1a1a&facialHair=beardMustache&skinColor=b58143",
+    avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=daniel-patel-ops-v2&backgroundColor=f59e0b,c98e00&beard=variant02&beardProbability=100",
     ringGradient: "linear-gradient(135deg, #f59e0b 0%, #c98e00 100%)",
     location: "Bangkok 🇹🇭",
   },
