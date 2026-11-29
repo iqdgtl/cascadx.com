@@ -250,7 +250,7 @@ const team: Member[] = [
   {
     name: "Robi Guetta",
     role: "Founder & CEO",
-    avatar: "https://api.dicebear.com/7.x/adventurer/svg?seed=robi-guetta-v4&backgroundColor=ff6a3d,ff8a5c,e8471b&hair=short04&hairColor=2c1b18&facialHair=beard&facialHairColor=2c1b18&skinColor=ecad80&glasses=variant01&glassesProbability=0",
+    avatar: "https://api.dicebear.com/7.x/personas/svg?seed=robi-guetta-ceo&backgroundColor=ff6a3d,ff8a5c&hair=shortCurly&hairColor=2c1b18&facialHair=beardMustache&skinColor=d08b5b",
     ringGradient: "linear-gradient(135deg, #ff8a5c 0%, #ff6a3d 50%, #e8471b 100%)",
     location: "Bangkok 🇹🇭",
     linkedin: "https://www.linkedin.com/in/robi-guetta-6788a3430/",
@@ -258,21 +258,21 @@ const team: Member[] = [
   {
     name: "Ethan Lin",
     role: "Head of Engineering",
-    avatar: "https://api.dicebear.com/7.x/adventurer/svg?seed=ethan-lin-hk&backgroundColor=2980d4,0046af&hair=short09&hairColor=0e0e0e&skinColor=f2d3b1",
+    avatar: "https://api.dicebear.com/7.x/personas/svg?seed=ethan-lin-eng&backgroundColor=2980d4,0046af&hair=shortCombover&hairColor=0e0e0e&skinColor=e5a07e",
     ringGradient: "linear-gradient(135deg, #0046af 0%, #2980d4 100%)",
     location: "Hong Kong 🇭🇰",
   },
   {
     name: "Maya Chen",
     role: "Head of Business Development",
-    avatar: "https://api.dicebear.com/7.x/adventurer/svg?seed=maya-chen-cy&backgroundColor=8b5cf6,5944c9&hair=long03&hairColor=4a312c&skinColor=f2d3b1",
+    avatar: "https://api.dicebear.com/7.x/personas/svg?seed=maya-chen-bd&backgroundColor=8b5cf6,5944c9&hair=bunUndercut&hairColor=4a312c&skinColor=e5a07e",
     ringGradient: "linear-gradient(135deg, #8b5cf6 0%, #5944c9 100%)",
     location: "Limassol 🇨🇾",
   },
   {
     name: "Daniel Patel",
     role: "Head of Payment Operations",
-    avatar: "https://api.dicebear.com/7.x/adventurer/svg?seed=daniel-patel-bkk&backgroundColor=f59e0b,c98e00&hair=short07&hairColor=1a1a1a&facialHair=beardLight&facialHairColor=1a1a1a&skinColor=9e5622",
+    avatar: "https://api.dicebear.com/7.x/personas/svg?seed=daniel-patel-ops&backgroundColor=f59e0b,c98e00&hair=shortCombover&hairColor=1a1a1a&facialHair=beardMustache&skinColor=b58143",
     ringGradient: "linear-gradient(135deg, #f59e0b 0%, #c98e00 100%)",
     location: "Bangkok 🇹🇭",
   },
@@ -331,17 +331,7 @@ function TeamGrid() {
           <div className="font-sans font-[600] text-[17px] mb-1 leading-tight tracking-[-0.01em]">{m.name}</div>
           <div className="font-sans font-[500] text-[13px] text-accent-deep mb-2">{m.role}</div>
           <div className="text-[11px] text-ink-muted mb-4">📍 {m.location}</div>
-          {m.linkedin && (
-            <a
-              href={m.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${m.name} on LinkedIn`}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-accent/10 text-accent hover:bg-accent hover:text-white transition-all duration-200 hover:scale-110"
-            >
-              <LinkedInIcon />
-            </a>
-          )}
+
         </div>
       ))}
     </div>
