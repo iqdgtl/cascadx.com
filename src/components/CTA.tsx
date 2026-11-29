@@ -31,9 +31,6 @@ export default function CTA() {
           <Button variant="primary" icon="arrow" href="/contact">
             Book a demo
           </Button>
-          <Button href="#" variant="ghost">
-            Read the docs
-          </Button>
         </div>
       </div>
     </section>
