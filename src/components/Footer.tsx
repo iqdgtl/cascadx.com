@@ -179,8 +179,8 @@ export default function Footer() {
       <div className="px-5 md:px-7 pt-8 pb-5">
         <div className="max-w-[var(--max)] mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div className="flex flex-col gap-2">
-            <Link href="/" className="text-white">
-              <Logo className="text-[18px]" dotSize={5} />
+            <Link href="/">
+              <Logo className="text-[26px] !text-accent" dotSize={8} />
             </Link>
             <p className="text-[12px] font-medium text-white/50 max-w-[320px] leading-relaxed">
               Our services do not include transaction processing and/or handling clients&apos; funds.

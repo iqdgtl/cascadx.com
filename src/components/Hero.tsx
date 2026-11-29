@@ -147,7 +147,7 @@ export default function Hero() {
                 <button
                   className="hero-btn-primary"
                   onClick={() => {
-                    document.getElementById("final-cta")?.scrollIntoView({ behavior: "smooth" });
+                    window.location.href = "/contact";
                   }}
                 >
                   Book a demo

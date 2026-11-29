@@ -28,7 +28,7 @@ export default function CTA() {
         </p>
 
         <div className="flex gap-3.5 justify-center flex-wrap">
-          <Button variant="primary" icon="arrow" onClick={() => window.dispatchEvent(new Event("open-chat"))}>
+          <Button variant="primary" icon="arrow" href="/contact">
             Book a demo
           </Button>
           <Button href="#" variant="ghost">

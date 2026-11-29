@@ -73,7 +73,7 @@ export default function RootLayout({
         {/* TODO: add Meta Pixel when account is set up */}
         {/* TODO: add LinkedIn Insight Tag when account is set up */}
         {children}
-        <ChatWidget />
+        {/* <ChatWidget /> - hidden, will replace with WhatsApp when Thai number ready */}
         <CookieConsent />
       </body>
     </html>
