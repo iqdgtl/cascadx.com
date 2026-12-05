@@ -23,6 +23,7 @@ const navGroups: NavGroup[] = [
     { label: "AI Routing", href: "/technology/ai-routing" },
     { label: "Integration", href: "/technology/integration" },
     { label: "Payment Links", href: "/technology/payment-link" },
+    { label: "CascadX AI", href: "/cascadx-ai" },
   ]},
   { label: "Terms", items: [
     { label: "Terms and Conditions", href: "/terms" },

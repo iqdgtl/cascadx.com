@@ -119,6 +119,7 @@ const footerColumns = [
     { label: "AI Routing", href: "/technology/ai-routing" },
     { label: "Integration", href: "/technology/integration" },
     { label: "Payment Links", href: "/technology/payment-link" },
+    { label: "CascadX AI", href: "/cascadx-ai" },
   ]},
   { title: "Legal", links: [
     { label: "Terms and Conditions", href: "/terms" },
