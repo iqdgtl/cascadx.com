@@ -28,14 +28,6 @@ const ApacIcon = () => (
     <circle cx="20" cy="20" r="16" /><ellipse cx="20" cy="20" rx="8" ry="16" /><path d="M4 20h32M6 12h28M6 28h28" />
   </svg>
 );
-const LinkedInIcon = () => (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect x="2" y="9" width="4" height="12" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
-
 /* ──────────────────  PAYMENT LOGO PILLS (floating + marquee)  ────────────────── */
 const paymentMethods = [
   { name: "VISA", bg: "#fff", color: "#1a1f71" },
@@ -236,108 +228,6 @@ function LocationsGrid() {
 }
 
 /* ──────────────────  TEAM  ────────────────── */
-type Member = {
-  name: string;
-  role: string;
-  avatar: string; // Full URL of cartoon avatar
-  ringGradient: string; // Gradient used for the brand ring
-  location: string;
-  linkedin?: string;
-};
-// Dicebear "adventurer" style — cartoon characters, deterministic, free
-// Robi: dark hair + beard + medium skin, tuned to resemble him
-const team: Member[] = [
-  {
-    name: "Robi Guetta",
-    role: "Founder & CEO",
-    avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=robi-guetta-ceo-v2&backgroundColor=ff6a3d,ff8a5c&beard=variant03&beardProbability=100",
-    ringGradient: "linear-gradient(135deg, #ff8a5c 0%, #ff6a3d 50%, #e8471b 100%)",
-    location: "Bangkok 🇹🇭",
-    linkedin: "https://www.linkedin.com/in/robi-guetta-6788a3430/",
-  },
-  {
-    name: "Ethan Lin",
-    role: "Head of Engineering",
-    avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=ethan-lin-eng-v2&backgroundColor=2980d4,0046af&beardProbability=0",
-    ringGradient: "linear-gradient(135deg, #0046af 0%, #2980d4 100%)",
-    location: "Hong Kong 🇭🇰",
-  },
-  {
-    name: "Maya Chen",
-    role: "Head of Business Development",
-    avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=maya-chen-bd-v3&backgroundColor=8b5cf6,5944c9&beardProbability=0",
-    ringGradient: "linear-gradient(135deg, #8b5cf6 0%, #5944c9 100%)",
-    location: "Limassol 🇨🇾",
-  },
-  {
-    name: "Daniel Patel",
-    role: "Head of Payment Operations",
-    avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=daniel-patel-ops-v2&backgroundColor=f59e0b,c98e00&beard=variant02&beardProbability=100",
-    ringGradient: "linear-gradient(135deg, #f59e0b 0%, #c98e00 100%)",
-    location: "Bangkok 🇹🇭",
-  },
-];
-
-function TeamGrid() {
-  const [visible, setVisible] = useState<boolean[]>(team.map(() => false));
-  const refs = useRef<(HTMLDivElement | null)[]>([]);
-  useEffect(() => {
-    const observers = refs.current.map((el, i) => {
-      if (!el) return null;
-      const io = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setVisible(v => { const n = [...v]; n[i] = true; return n; }); },
-        { threshold: 0.15 }
-      );
-      io.observe(el);
-      return io;
-    });
-    return () => observers.forEach(io => io?.disconnect());
-  }, []);
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-[1100px] mx-auto">
-      {team.map((m, i) => (
-        <div
-          key={m.name}
-          ref={el => { refs.current[i] = el; }}
-          className="group relative bg-surface-el border border-line rounded-[var(--radius-lg)] p-6 text-center shadow-[0_1px_0_rgba(26,15,10,0.08)_inset,0_20px_40px_-20px_rgba(0,0,0,0.3)] transition-all duration-300 hover:-translate-y-[4px] hover:shadow-[0_1px_0_rgba(26,15,10,0.08)_inset,0_28px_52px_-16px_rgba(0,0,0,0.4)]"
-          style={{
-            opacity: visible[i] ? 1 : 0,
-            transform: visible[i] ? "translateY(0)" : "translateY(30px)",
-            transition: `opacity 700ms ease-out ${i * 100}ms, transform 700ms ease-out ${i * 100}ms, box-shadow 300ms ease-out`,
-          }}
-        >
-          {/* Cartoon avatar with brand ring */}
-          <div className="relative w-[112px] h-[112px] mx-auto mb-5">
-            <div
-              className="absolute inset-[-4px] rounded-full border border-accent/30 transition-all duration-300 group-hover:border-accent/70 group-hover:scale-105"
-            />
-            <div
-              className="w-full h-full rounded-full overflow-hidden shadow-[0_8px_24px_-6px_rgba(0,0,0,0.35)]"
-              style={{ background: m.ringGradient }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={m.avatar}
-                alt={`${m.name} avatar`}
-                width={112}
-                height={112}
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-            {/* Pulse dot */}
-            <span className="absolute top-1 right-1 w-3 h-3 rounded-full bg-[#4ade80] border-2 border-surface-el shadow-[0_0_8px_#4ade80] animate-[pulse_2.5s_ease-in-out_infinite]" />
-          </div>
-          <div className="font-sans font-[600] text-[17px] mb-1 leading-tight tracking-[-0.01em]">{m.name}</div>
-          <div className="font-sans font-[500] text-[13px] text-accent-deep mb-2">{m.role}</div>
-          <div className="text-[11px] text-ink-muted mb-4">📍 {m.location}</div>
-
-        </div>
-      ))}
-    </div>
-  );
-}
-
 /* ──────────────────  PAGE  ────────────────── */
 export default function AboutClient() {
   return (
@@ -404,16 +294,6 @@ export default function AboutClient() {
         </p>
         <LocationsGrid />
       </PageSection>
-
-      {/* Team */}
-      <PageSection variant="feature" kicker="The team" title="Payments operators, building for operators.">
-        <p className="text-ink-soft leading-relaxed max-w-[620px] mx-auto mb-12">
-          A small team with deep PSP, acquiring, and merchant-side experience across APAC and EU.
-          Every one of us has lost sleep over decline rates before. That&apos;s why we&apos;re building this.
-        </p>
-        <TeamGrid />
-      </PageSection>
-
       <CTA />
       <Footer />
     </>
