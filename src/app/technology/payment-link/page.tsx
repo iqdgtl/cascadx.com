@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import HostedCheckoutClient from "./HostedCheckoutClient";
+import PaymentLinkClient from "./PaymentLinkClient";
 
 export const metadata: Metadata = {
-  title: "Hosted Checkout — CascadX",
+  title: "Payment Links — CascadX",
   description: "Zero-code, branded, PCI-safe checkout page with built-in cascading across 1,000+ acquirers. APAC payment methods first-class: PromptPay, QRIS, GCash, DANA, UPI, Alipay, WeChat Pay.",
-  alternates: { canonical: "/technology/hosted-payment" },
+  alternates: { canonical: "/technology/payment-link" },
 };
 
-export default function HostedPaymentPage() {
-  return <HostedCheckoutClient />;
+export default function PaymentLinkPage() {
+  return <PaymentLinkClient />;
 }

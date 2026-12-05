@@ -118,7 +118,7 @@ const footerColumns = [
   { title: "Technology", links: [
     { label: "AI Routing", href: "/technology/ai-routing" },
     { label: "Integration", href: "/technology/integration" },
-    { label: "Hosted Payment", href: "/technology/hosted-payment" },
+    { label: "Payment Links", href: "/technology/payment-link" },
   ]},
   { title: "Legal", links: [
     { label: "Terms and Conditions", href: "/terms" },

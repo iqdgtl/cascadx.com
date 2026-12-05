@@ -294,7 +294,7 @@ function OpsSection() {
 }
 
 /* ──────────────────────── PAGE ──────────────────────── */
-export default function HostedCheckoutClient() {
+export default function PaymentLinkClient() {
   return (
     <>
       <Nav />
@@ -310,7 +310,7 @@ export default function HostedCheckoutClient() {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 border border-accent/30 text-accent text-[12px] font-bold uppercase tracking-[0.1em] mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_8px_#ff6a3d] animate-[pulse_1.8s_ease-in-out_infinite]" />
-              Hosted Checkout
+              Payment Links
             </div>
             <h1 className="font-display font-[800] text-[clamp(44px,6vw,72px)] leading-[1.02] tracking-[-0.035em] mb-6">
               A checkout page that <em className="not-italic text-accent">fights</em> for every transaction.

@@ -22,7 +22,7 @@ const navGroups: NavGroup[] = [
   { label: "Technology", items: [
     { label: "AI Routing", href: "/technology/ai-routing" },
     { label: "Integration", href: "/technology/integration" },
-    { label: "Hosted Payment", href: "/technology/hosted-payment" },
+    { label: "Payment Links", href: "/technology/payment-link" },
   ]},
   { label: "Terms", items: [
     { label: "Terms and Conditions", href: "/terms" },
