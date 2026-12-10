@@ -518,8 +518,9 @@ body::before {
 }
 
 /* =========================================================
-   Accent sweep — gradient-animated text (4 colors, 6s loop)
-   Used on headline accents across the site.
+   Accent sweep — gradient-animated text (orange palette, 6s loop)
+   Uses only the site's orange family: light peach -> brand orange
+   -> deep accent. Keeps the brand color story intact.
    ========================================================= */
 @keyframes accent-sweep-shift {
   0%, 100% { background-position: 0% 50%; }
@@ -527,25 +528,31 @@ body::before {
 }
 
 .accent-sweep {
-  background: linear-gradient(90deg, #ff6a3d, #a855f7, #14b8a6, #ff6a3d);
-  background-size: 200% 100%;
+  background: linear-gradient(90deg, #ffb089, #ff8a5c, #ff6a3d, #e8471b, #ff6a3d, #ff8a5c, #ffb089);
+  background-size: 250% 100%;
   -webkit-background-clip: text;
           background-clip: text;
   -webkit-text-fill-color: transparent;
           color: transparent;
   animation: accent-sweep-shift 6s ease-in-out infinite;
-  /* Avoid italic artifact on gradient text */
   font-style: inherit;
+  /* Fixes italic descender clipping with background-clip on tight line-heights */
+  display: inline-block;
+  padding-block: 0.05em;
+  line-height: inherit;
 }
 
-/* A shorter, duochrome variant (orange → purple) for sub-headings */
+/* Tighter duochrome variant for smaller sub-headings */
 .accent-sweep-sm {
-  background: linear-gradient(90deg, #ff6a3d, #a855f7, #ff6a3d);
-  background-size: 200% 100%;
+  background: linear-gradient(90deg, #ff8a5c, #ff6a3d, #e8471b, #ff6a3d, #ff8a5c);
+  background-size: 250% 100%;
   -webkit-background-clip: text;
           background-clip: text;
   -webkit-text-fill-color: transparent;
           color: transparent;
   animation: accent-sweep-shift 5s ease-in-out infinite;
   font-style: inherit;
+  display: inline-block;
+  padding-block: 0.05em;
+  line-height: inherit;
 }
