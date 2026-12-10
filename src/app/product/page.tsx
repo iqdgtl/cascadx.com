@@ -91,7 +91,7 @@ export default function ProductPage() {
       <section className="relative z-[2] pt-24 pb-16 px-7">
         <div className="max-w-[var(--max)] mx-auto">
           <Kicker>Product</Kicker>
-          <h1 className="font-display font-[800] text-[clamp(40px,5vw,72px)] leading-[1] tracking-[-0.04em] max-w-[800px]">
+          <h1 className="font-display font-[800] text-[clamp(40px,5vw,64px)] leading-[1.05] tracking-[-0.035em] max-w-[800px]">
             Three systems. One <em className="not-italic font-[800] accent-sweep">intelligent</em> platform.
           </h1>
           <p className="text-lg text-ink-soft max-w-[600px] mt-6 leading-relaxed">

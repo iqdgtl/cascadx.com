@@ -108,10 +108,10 @@ export default function Hero() {
           {/* Editorial headline — refined, elegant, one accent */}
           <h1 style={{
             fontFamily: "var(--font-display)",
-            fontWeight: 600,
-            fontSize: "clamp(36px, 4.8vw, 56px)",
-            lineHeight: 1.25,
-            letterSpacing: "-0.028em",
+            fontWeight: 800,
+            fontSize: "clamp(40px, 5vw, 64px)",
+            lineHeight: 1.05,
+            letterSpacing: "-0.035em",
             color: "#1a0f0a",
             margin: "0 0 28px",
             maxWidth: "640px",

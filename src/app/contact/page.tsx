@@ -23,7 +23,7 @@ export default function ContactPage() {
       <section className="relative z-[2] pt-24 pb-[140px] px-7">
         <div className="max-w-[var(--max)] mx-auto">
           <Kicker>Contact</Kicker>
-          <h1 className="font-display font-[800] text-[clamp(40px,5vw,72px)] leading-[1] tracking-[-0.04em] max-w-[700px] mb-6">
+          <h1 className="font-display font-[800] text-[clamp(40px,5vw,64px)] leading-[1.05] tracking-[-0.035em] max-w-[700px] mb-6">
             Let&apos;s talk <em className="not-italic font-[800] accent-sweep">payments</em>.
           </h1>
           <p className="text-lg text-ink-soft max-w-[520px] mb-16 leading-relaxed">

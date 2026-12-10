@@ -312,7 +312,7 @@ export default function PaymentLinkClient() {
               <span className="w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_8px_#ff6a3d] animate-[pulse_1.8s_ease-in-out_infinite]" />
               Payment Links
             </div>
-            <h1 className="font-display font-[800] text-[clamp(44px,6vw,72px)] leading-[1.02] tracking-[-0.035em] mb-6">
+            <h1 className="font-display font-[800] text-[clamp(40px,5vw,64px)] leading-[1.05] tracking-[-0.035em] mb-6">
               A checkout page that <em className="not-italic accent-sweep">fights</em> for every transaction.
             </h1>
             <p className="text-ink-soft text-[18px] leading-relaxed max-w-[520px] mb-8">

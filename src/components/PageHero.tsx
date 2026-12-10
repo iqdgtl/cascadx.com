@@ -36,7 +36,7 @@ export default function PageHero({
       >
         <div className="max-w-[720px]">
           <Kicker>{eyebrow}</Kicker>
-          <h1 className="font-display font-[800] text-[clamp(32px,8vw,68px)] md:text-[clamp(38px,5vw,68px)] leading-[1.05] tracking-[-0.04em] mb-3 md:mb-4">
+          <h1 className="font-display font-[800] text-[clamp(32px,8vw,64px)] md:text-[clamp(40px,5vw,64px)] leading-[1.05] tracking-[-0.035em] mb-3 md:mb-4">
             {title}
           </h1>
           <p className="text-[16px] md:text-[18px] text-ink-soft max-w-[640px] leading-relaxed">

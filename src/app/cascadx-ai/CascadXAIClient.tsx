@@ -589,7 +589,7 @@ export default function CascadXAIClient() {
             <span className="relative">CascadX AI</span>
           </div>
 
-          <h1 className="font-display font-[800] text-[clamp(44px,6vw,76px)] leading-[1.02] tracking-[-0.035em] mb-6 max-w-[920px] mx-auto">
+          <h1 className="font-display font-[800] text-[clamp(40px,5vw,64px)] leading-[1.05] tracking-[-0.035em] mb-6 max-w-[920px] mx-auto">
             Two AIs in one platform.{" "}
             <em className="not-italic" style={{
               background: "linear-gradient(90deg, #ff6a3d, #a855f7, #14b8a6, #ff6a3d)",
