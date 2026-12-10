@@ -40,7 +40,7 @@ export default function AIRoutingPage() {
         <ShowcaseCard icon={<EyeIcon />} title="Explainability" description="Every routing decision logged with the reason, the alternatives considered, and the projected impact." />
       </PageSection>
 
-      <PageSection variant="split" kicker="Performance" title={<>Sub-40ms decisions. <em className="not-italic font-[700] text-accent-deep">Every time.</em></>} alt reverse>
+      <PageSection variant="split" kicker="Performance" title={<>Sub-40ms decisions. <em className="not-italic font-[700] accent-sweep">Every time.</em></>} alt reverse>
         <p className="text-ink-soft leading-relaxed">The model runs on edge infrastructure distributed across 8 regions. Latency is measured from transaction ingress to route selection — not from API call to response. Your customers never wait.</p>
       </PageSection>
 

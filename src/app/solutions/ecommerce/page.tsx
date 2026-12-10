@@ -33,7 +33,7 @@ export default function EcommercePage() {
       {/* 1. Hero */}
       <PageHero
         eyebrow="Our Solutions · E-Commerce"
-        title={<>Every cart. Every checkout. Every chance to say <em className="not-italic font-[800] text-accent-deep">yes</em>.</>}
+        title={<>Every cart. Every checkout. Every chance to say <em className="not-italic font-[800] accent-sweep">yes</em>.</>}
         subtitle="CascadX routes each transaction through the optimal PSP in real time — recovering revenue that static checkout stacks leave on the table."
       />
 
@@ -69,7 +69,7 @@ export default function EcommercePage() {
       {/* 4. Process / How it works */}
       <ProcessSteps
         kicker="How It Works"
-        title={<>Four steps. <em className="not-italic font-[700] text-accent-deep">Zero friction.</em></>}
+        title={<>Four steps. <em className="not-italic font-[700] accent-sweep">Zero friction.</em></>}
         steps={[
           { number: "01", icon: <CartIcon />, title: "Customer adds to cart", description: "Your checkout flow stays exactly as it is. CascadX sits invisibly between your checkout and your PSPs." },
           { number: "02", icon: <CardIcon />, title: "Checkout initiated", description: "The customer enters card details or selects a wallet. CascadX receives the transaction in real time." },
@@ -100,7 +100,7 @@ export default function EcommercePage() {
       {/* 6. Comparison section */}
       <ComparisonSection
         kicker="The Difference"
-        title={<>What changes when your payments <em className="not-italic font-[700] text-accent-deep">think</em>.</>}
+        title={<>What changes when your payments <em className="not-italic font-[700] accent-sweep">think</em>.</>}
         before={{
           heading: "Without CascadX",
           items: [

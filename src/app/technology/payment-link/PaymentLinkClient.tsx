@@ -313,7 +313,7 @@ export default function PaymentLinkClient() {
               Payment Links
             </div>
             <h1 className="font-display font-[800] text-[clamp(44px,6vw,72px)] leading-[1.02] tracking-[-0.035em] mb-6">
-              A checkout page that <em className="not-italic text-accent">fights</em> for every transaction.
+              A checkout page that <em className="not-italic accent-sweep">fights</em> for every transaction.
             </h1>
             <p className="text-ink-soft text-[18px] leading-relaxed max-w-[520px] mb-8">
               Zero-code, branded, PCI-safe. Drop a payment link anywhere — chat, email, ad — and we&apos;ll cascade across 1,000+ acquirers until one approves.
@@ -349,7 +349,7 @@ export default function PaymentLinkClient() {
           <div className="text-center mb-14 max-w-[760px] mx-auto">
             <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent-deep mb-3">Sell online — without a website</div>
             <h2 className="font-display font-[800] text-[clamp(32px,4.5vw,54px)] leading-[1.08] tracking-[-0.03em] mb-5">
-              From setup to selling, <em className="not-italic text-accent">in hours</em>.
+              From setup to selling, <em className="not-italic accent-sweep">in hours</em>.
             </h2>
             <p className="text-ink-soft leading-relaxed text-[17px]">
               No frontend code. No PCI compliance project. No third-party integrations to glue together. Create a checkout, drop the link anywhere, cascade on decline.
@@ -365,7 +365,7 @@ export default function PaymentLinkClient() {
           <div className="text-center mb-14 max-w-[720px] mx-auto">
             <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent-deep mb-3">What makes it different</div>
             <h2 className="font-display font-[800] text-[clamp(32px,4.5vw,54px)] leading-[1.08] tracking-[-0.03em] mb-5">
-              Not another hosted <em className="not-italic text-accent">checkout page</em>.
+              Not another hosted <em className="not-italic accent-sweep">checkout page</em>.
             </h2>
             <p className="text-ink-soft leading-relaxed text-[17px]">
               Every hosted checkout on the market gives you a branded form. CascadX gives you a branded form with the routing engine behind it.
@@ -381,7 +381,7 @@ export default function PaymentLinkClient() {
           <div className="text-center mb-14 max-w-[720px] mx-auto">
             <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent-deep mb-3">For teams, not just engineers</div>
             <h2 className="font-display font-[800] text-[clamp(32px,4.5vw,54px)] leading-[1.08] tracking-[-0.03em] mb-5">
-              Your sales ops can spin up <em className="not-italic text-accent">one-off links</em>. Your devs get a full API.
+              Your sales ops can spin up <em className="not-italic accent-sweep">one-off links</em>. Your devs get a full API.
             </h2>
             <p className="text-ink-soft leading-relaxed text-[17px]">
               Sales reps create custom payment pages for individual deals without touching code. Engineers get programmatic access for recurring flows and internal tools.
@@ -396,7 +396,7 @@ export default function PaymentLinkClient() {
         <div className="max-w-[var(--max)] mx-auto text-center">
           <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent-deep mb-3">In pilot now</div>
           <h2 className="font-display font-[800] text-[clamp(28px,4vw,44px)] leading-[1.1] tracking-[-0.03em] mb-5 max-w-[720px] mx-auto">
-            Running with iGaming and high-risk operators across <em className="not-italic text-accent">Thailand, Vietnam, and the Philippines</em>.
+            Running with iGaming and high-risk operators across <em className="not-italic accent-sweep">Thailand, Vietnam, and the Philippines</em>.
           </h2>
           <p className="text-ink-soft leading-relaxed text-[17px] max-w-[620px] mx-auto mb-8">
             We&apos;re onboarding a handful of pilots — operators seeing 15–20% recovery on previously-declined transactions in the first week.

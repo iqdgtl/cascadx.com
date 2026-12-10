@@ -24,7 +24,7 @@ export default function ContactPage() {
         <div className="max-w-[var(--max)] mx-auto">
           <Kicker>Contact</Kicker>
           <h1 className="font-display font-[800] text-[clamp(40px,5vw,72px)] leading-[1] tracking-[-0.04em] max-w-[700px] mb-6">
-            Let&apos;s talk <em className="not-italic font-[800] text-accent-deep">payments</em>.
+            Let&apos;s talk <em className="not-italic font-[800] accent-sweep">payments</em>.
           </h1>
           <p className="text-lg text-ink-soft max-w-[520px] mb-16 leading-relaxed">
             Whether you want a demo, have a technical question, or want to explore a pilot — we&apos;d love to hear from you.

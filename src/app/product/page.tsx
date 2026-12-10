@@ -92,7 +92,7 @@ export default function ProductPage() {
         <div className="max-w-[var(--max)] mx-auto">
           <Kicker>Product</Kicker>
           <h1 className="font-display font-[800] text-[clamp(40px,5vw,72px)] leading-[1] tracking-[-0.04em] max-w-[800px]">
-            Three systems. One <em className="not-italic font-[800] text-accent-deep">intelligent</em> platform.
+            Three systems. One <em className="not-italic font-[800] accent-sweep">intelligent</em> platform.
           </h1>
           <p className="text-lg text-ink-soft max-w-[600px] mt-6 leading-relaxed">
             CascadX combines an AI Copilot, real-time Signals, and a Cascading Engine into a single
@@ -108,7 +108,7 @@ export default function ProductPage() {
             kicker="01 · AI Copilot"
             title={
               <>
-                A payments analyst that <em className="not-italic font-[800] text-accent-deep">never sleeps</em>.
+                A payments analyst that <em className="not-italic font-[800] accent-sweep">never sleeps</em>.
               </>
             }
             lede="Ask any question. Get data, root causes, and recommended actions — in plain language."
@@ -124,7 +124,7 @@ export default function ProductPage() {
             kicker="02 · Signals & Forecasting"
             title={
               <>
-                See a decline <em className="not-italic font-[800] text-accent-deep">before</em> it becomes a trend.
+                See a decline <em className="not-italic font-[800] accent-sweep">before</em> it becomes a trend.
               </>
             }
             lede="Real-time anomaly detection across 30+ dimensions with predictive forecasting."
@@ -140,7 +140,7 @@ export default function ProductPage() {
             kicker="03 · Cascading Engine"
             title={
               <>
-                One transaction. <em className="not-italic font-[800] text-accent-deep">Many</em> paths to yes.
+                One transaction. <em className="not-italic font-[800] accent-sweep">Many</em> paths to yes.
               </>
             }
             lede="Intelligent, cost-aware, real-time routing that recovers revenue your current stack leaves on the table."

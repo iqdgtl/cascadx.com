@@ -239,7 +239,7 @@ export default function AboutClient() {
         <FloatingPaymentIcons />
         <PageHero
           eyebrow="About · CascadX"
-          title={<>Payment orchestration for the markets everyone else <em className="not-italic text-accent">skips</em>.</>}
+          title={<>Payment orchestration for the markets everyone else <em className="not-italic accent-sweep">skips</em>.</>}
           subtitle="AI-powered cascading across 1,000+ acquirers. Built with APAC, high-risk, and cross-border operators in mind — and the local methods (PromptPay, QRIS, GCash, DANA, UPI, Alipay, WeChat) the big orchestration platforms treat as an afterthought."
           robotVariant="waving"
           robotSize={80}
@@ -280,7 +280,7 @@ export default function AboutClient() {
       </PageSection>
 
       {/* Values */}
-      <PageSection variant="showcase" kicker="What we believe" title={<>Principles that shape <em className="not-italic font-[700] text-accent-deep">every</em> decision.</>}>
+      <PageSection variant="showcase" kicker="What we believe" title={<>Principles that shape <em className="not-italic font-[700] accent-sweep">every</em> decision.</>}>
         <ShowcaseCard icon={<TransparencyIcon />} title="Transparency by default" description="Every routing decision is logged, explained, and auditable. No black boxes. If we can't explain why a transaction cascaded a certain way, we shouldn't be running it." />
         <ShowcaseCard icon={<GuardrailsIcon />} title="AI with guardrails" description="The models recommend and draft. Your team approves and executes. Human oversight is built into every action — because payment ops is too consequential to delegate blindly." />
         <ShowcaseCard icon={<ApacIcon />} title="APAC-first, high-risk ready" description="The big orchestration platforms chase US and EU merchants and route through Stripe and Adyen. We route to the acquirers they skip: PromptPay, QRIS, GCash, DANA, UPI, WeChat Pay, Alipay." />

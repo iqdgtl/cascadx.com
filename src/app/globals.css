@@ -516,3 +516,36 @@ body::before {
     height: calc(100vw - 32px) !important;
   }
 }
+
+/* =========================================================
+   Accent sweep — gradient-animated text (4 colors, 6s loop)
+   Used on headline accents across the site.
+   ========================================================= */
+@keyframes accent-sweep-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+.accent-sweep {
+  background: linear-gradient(90deg, #ff6a3d, #a855f7, #14b8a6, #ff6a3d);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+          color: transparent;
+  animation: accent-sweep-shift 6s ease-in-out infinite;
+  /* Avoid italic artifact on gradient text */
+  font-style: inherit;
+}
+
+/* A shorter, duochrome variant (orange → purple) for sub-headings */
+.accent-sweep-sm {
+  background: linear-gradient(90deg, #ff6a3d, #a855f7, #ff6a3d);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+          color: transparent;
+  animation: accent-sweep-shift 5s ease-in-out infinite;
+  font-style: inherit;
+}

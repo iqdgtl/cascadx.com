@@ -35,7 +35,7 @@ export default function DatingPage() {
         <ShowcaseCard icon={<HeartIcon />} title="Frictionless renewal" description="Subscribers stay matched. No 'update your payment' emails, no interruptions, no lost connections." />
       </PageSection>
 
-      <PageSection variant="feature" kicker="Impact" title={<>Dating apps using cascading recover <em className="not-italic font-[700] text-accent-deep">23% more</em> subscriptions on average.</>} alt>
+      <PageSection variant="feature" kicker="Impact" title={<>Dating apps using cascading recover <em className="not-italic font-[700] accent-sweep">23% more</em> subscriptions on average.</>} alt>
         <p className="text-ink-soft leading-relaxed max-w-[600px] mx-auto">That's revenue that was already earned — just waiting to be captured.</p>
       </PageSection>
 
