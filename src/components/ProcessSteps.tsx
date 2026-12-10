@@ -18,7 +18,7 @@ export default function ProcessSteps({ kicker, title, steps }: { kicker: string;
   return (
     <section className="relative z-[2] py-[100px] px-7 bg-bg-alt" ref={ref}>
       <div className="max-w-[var(--max)] mx-auto">
-        <div className="flex items-center gap-3 font-mono text-[11.5px] tracking-[0.14em] uppercase text-accent-deep mb-[18px]">
+ <div className="flex items-center gap-3 text-[11.5px] tracking-[0.14em] uppercase text-accent-deep mb-[18px]">
           <span className="w-7 h-px bg-accent" />{kicker}
         </div>
         <h2 className="font-display font-[700] text-[clamp(28px,3.5vw,48px)] leading-[1.1] tracking-[-0.035em] mb-14">{title}</h2>
@@ -34,7 +34,7 @@ export default function ProcessSteps({ kicker, title, steps }: { kicker: string;
                 <span className="absolute top-3 right-4 font-display font-[800] text-[80px] leading-none text-accent opacity-[0.08] select-none pointer-events-none">
                   {step.number}
                 </span>
-                <div className="font-mono text-[10px] tracking-[0.1em] uppercase text-ink-muted">
+ <div className="text-[10px] tracking-[0.1em] uppercase text-ink-muted">
                   Step {step.number}
                 </div>
                 <div className="w-12 h-12 rounded-xl bg-surface border border-line grid place-items-center text-accent">

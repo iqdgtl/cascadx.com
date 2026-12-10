@@ -189,7 +189,7 @@ function RoutingEngineViz() {
             </div>
             <div>
               <div className="font-display font-[700] text-[14px] text-white leading-tight">Routing Engine</div>
-              <div className="text-[10px] text-white/50 uppercase tracking-[0.1em] font-mono mt-0.5">Live · 1,000+ rails</div>
+ <div className="text-[10px] text-white/50 uppercase tracking-[0.1em] mt-0.5">Live · 1,000+ rails</div>
             </div>
           </div>
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#4ade80]/30 bg-[#4ade80]/10">
@@ -234,15 +234,15 @@ function RoutingEngineViz() {
         {/* Stats footer */}
         <div className="relative z-10 grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-white/10">
           <div>
-            <div className="text-[10px] uppercase tracking-[0.08em] text-white/50 font-mono mb-0.5">Decisions/min</div>
+ <div className="text-[10px] uppercase tracking-[0.08em] text-white/50 mb-0.5">Decisions/min</div>
             <div className="font-display font-[800] text-[22px] text-white leading-none">{decisions.toLocaleString()}</div>
           </div>
           <div>
-            <div className="text-[10px] uppercase tracking-[0.08em] text-white/50 font-mono mb-0.5">Avg latency</div>
+ <div className="text-[10px] uppercase tracking-[0.08em] text-white/50 mb-0.5">Avg latency</div>
             <div className="font-display font-[800] text-[22px] text-white leading-none">{latency}<span className="text-[12px] text-white/50 font-[600] ml-0.5">ms</span></div>
           </div>
           <div>
-            <div className="text-[10px] uppercase tracking-[0.08em] text-white/50 font-mono mb-0.5">Recovery</div>
+ <div className="text-[10px] uppercase tracking-[0.08em] text-white/50 mb-0.5">Recovery</div>
             <div className="font-display font-[800] text-[22px] leading-none" style={{background: "linear-gradient(135deg, #ff8a5c, #e8471b)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>+{recovery}<span className="text-[12px] font-[600] ml-0.5" style={{color: "rgba(255,255,255,0.5)", WebkitTextFillColor: "rgba(255,255,255,0.5)"}}>%</span></div>
           </div>
         </div>
@@ -402,7 +402,7 @@ function CapCard({ c, i }: { c: Cap; i: number }) {
         <div className="w-14 h-14 rounded-xl flex items-center justify-center text-white mb-5 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[-6deg]" style={{background: c.grad, boxShadow: `0 8px 24px -8px ${c.glow}`}}>
           {c.icon}
         </div>
-        <div className="font-mono text-[11px] uppercase tracking-[0.08em] mb-2" style={{background: c.grad, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>{c.kicker}</div>
+ <div className="text-[11px] uppercase tracking-[0.08em] mb-2" style={{background: c.grad, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>{c.kicker}</div>
         <div className="font-display font-[700] text-[22px] leading-tight mb-3 tracking-[-0.02em]">{c.title}</div>
         <p className="text-ink-soft leading-relaxed text-[14px] m-0">{c.body}</p>
       </div>
@@ -629,7 +629,7 @@ export default function CascadXAIClient() {
         <GradientBlobs variant="orange" />
         <div className="relative max-w-[var(--max)] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-14 items-center">
           <div>
-            <div className="inline-block font-mono text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(255,106,61,0.1)", color: "#e8471b"}}>The AI you don&apos;t see</div>
+ <div className="inline-block text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(255,106,61,0.1)", color: "#e8471b"}}>The AI you don&apos;t see</div>
             <h2 className="font-display font-[800] text-[clamp(32px,4.5vw,54px)] leading-[1.08] tracking-[-0.03em] mb-5">
               The routing engine learns from{" "}
               <em className="not-italic" style={{background: "linear-gradient(135deg, #ff8a5c, #e8471b)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>every</em> transaction.
@@ -665,7 +665,7 @@ export default function CascadXAIClient() {
         <div className="relative max-w-[var(--max)] mx-auto grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-14 items-center">
           <AgentChatMockup />
           <div>
-            <div className="inline-block font-mono text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(168,85,247,0.1)", color: "#9333ea"}}>The AI you talk to</div>
+ <div className="inline-block text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(168,85,247,0.1)", color: "#9333ea"}}>The AI you talk to</div>
             <h2 className="font-display font-[800] text-[clamp(32px,4.5vw,54px)] leading-[1.08] tracking-[-0.03em] mb-5">
               Meet your payment ops{" "}
               <em className="not-italic" style={{background: "linear-gradient(135deg, #c084fc, #a855f7)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>copilot</em>.
@@ -685,7 +685,7 @@ export default function CascadXAIClient() {
         <GradientBlobs variant="mixed" />
         <div className="relative max-w-[var(--max)] mx-auto">
           <div className="text-center mb-14 max-w-[720px] mx-auto">
-            <div className="inline-block font-mono text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(20,184,166,0.1)", color: "#0d9488"}}>What it actually does</div>
+ <div className="inline-block text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(20,184,166,0.1)", color: "#0d9488"}}>What it actually does</div>
             <h2 className="font-display font-[800] text-[clamp(32px,4.5vw,54px)] leading-[1.08] tracking-[-0.03em] mb-5">
               Four things. One{" "}
               <em className="not-italic" style={{background: "linear-gradient(90deg, #ff6a3d, #a855f7, #14b8a6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>operations shift</em>.
@@ -702,7 +702,7 @@ export default function CascadXAIClient() {
         <GradientBlobs variant="orange" />
         <div className="relative max-w-[var(--max)] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-14 items-center">
           <div>
-            <div className="inline-block font-mono text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(239,68,68,0.1)", color: "#dc2626"}}>A minute in the life</div>
+ <div className="inline-block text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(239,68,68,0.1)", color: "#dc2626"}}>A minute in the life</div>
             <h2 className="font-display font-[800] text-[clamp(32px,4.5vw,54px)] leading-[1.08] tracking-[-0.03em] mb-5">
               From anomaly to{" "}
               <em className="not-italic" style={{background: "linear-gradient(135deg, #2dd4bf, #14b8a6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>recovery</em> in 17 minutes.
@@ -723,7 +723,7 @@ export default function CascadXAIClient() {
         <GradientBlobs variant="mixed" />
         <div className="relative max-w-[var(--max)] mx-auto">
           <div className="text-center mb-14 max-w-[720px] mx-auto">
-            <div className="inline-block font-mono text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(245,158,11,0.1)", color: "#d97706"}}>AI with guardrails</div>
+ <div className="inline-block text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(245,158,11,0.1)", color: "#d97706"}}>AI with guardrails</div>
             <h2 className="font-display font-[800] text-[clamp(32px,4.5vw,54px)] leading-[1.08] tracking-[-0.03em] mb-5">
               Automation doesn&apos;t mean{" "}
               <em className="not-italic" style={{background: "linear-gradient(135deg, #fbbf24, #f59e0b)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>autonomy</em>.
@@ -743,7 +743,7 @@ export default function CascadXAIClient() {
         <GradientBlobs variant="mixed" />
         <FloatingOrbs />
         <div className="relative max-w-[720px] mx-auto text-center">
-          <div className="inline-block font-mono text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(255,106,61,0.1)", color: "#e8471b"}}>Early access · APAC pilots</div>
+ <div className="inline-block text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(255,106,61,0.1)", color: "#e8471b"}}>Early access · APAC pilots</div>
           <h2 className="font-display font-[800] text-[clamp(32px,4.5vw,52px)] leading-[1.1] tracking-[-0.03em] mb-5">
             Get the agent before your <em className="not-italic" style={{background: "linear-gradient(90deg, #ff6a3d, #a855f7)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>competitors</em> do.
           </h2>

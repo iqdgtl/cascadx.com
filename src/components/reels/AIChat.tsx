@@ -107,7 +107,7 @@ export default function AIChat({ theme }: { theme: ReelTheme }) {
             </div>
             <div>
               <div className="font-display font-[600] text-[13px]" style={{ color: theme.ink }}>CascadX Assistant</div>
-              <div className="font-mono text-[9px] uppercase tracking-[0.06em]" style={{ color: theme.inkMuted }}>Online</div>
+ <div className="text-[9px] uppercase tracking-[0.06em]" style={{ color: theme.inkMuted }}>Online</div>
             </div>
             <div className="ml-auto w-2 h-2 rounded-full animate-[pulse_2s_ease-in-out_infinite]" style={{ background: theme.accent }} />
           </div>

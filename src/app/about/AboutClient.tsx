@@ -197,13 +197,13 @@ function LocationsGrid() {
           <div className="relative z-[2] p-6 h-full flex flex-col justify-between text-white">
             <div className="flex items-start justify-between">
               <span className="text-[44px] leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]">{loc.flag}</span>
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.12em] px-2 py-1 rounded-full bg-white/15 border border-white/20 backdrop-blur-sm">
+ <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] px-2 py-1 rounded-full bg-white/15 border border-white/20 backdrop-blur-sm">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80] shadow-[0_0_6px_#4ade80]" />
                 Active
               </span>
             </div>
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/70 mb-1">
+ <div className="text-[11px] uppercase tracking-[0.1em] text-white/70 mb-1">
                 {loc.city}
               </div>
               <div className="font-display font-[700] text-[26px] leading-tight mb-2">

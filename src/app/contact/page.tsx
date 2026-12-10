@@ -35,7 +35,7 @@ export default function ContactPage() {
             <form className="bg-surface-el rounded-[var(--radius-lg)] border border-line p-8 shadow-[0_1px_0_rgba(26,15,10,0.08)_inset,0_30px_60px_-40px_rgba(0,0,0,0.4)]">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
                 <div>
-                  <label className="block font-mono text-[11px] tracking-[0.1em] uppercase text-ink-muted mb-2">
+ <label className="block text-[11px] tracking-[0.1em] uppercase text-ink-muted mb-2">
                     Name
                   </label>
                   <input
@@ -45,7 +45,7 @@ export default function ContactPage() {
                   />
                 </div>
                 <div>
-                  <label className="block font-mono text-[11px] tracking-[0.1em] uppercase text-ink-muted mb-2">
+ <label className="block text-[11px] tracking-[0.1em] uppercase text-ink-muted mb-2">
                     Email
                   </label>
                   <input
@@ -56,7 +56,7 @@ export default function ContactPage() {
                 </div>
               </div>
               <div className="mb-5">
-                <label className="block font-mono text-[11px] tracking-[0.1em] uppercase text-ink-muted mb-2">
+ <label className="block text-[11px] tracking-[0.1em] uppercase text-ink-muted mb-2">
                   Company
                 </label>
                 <input
@@ -66,7 +66,7 @@ export default function ContactPage() {
                 />
               </div>
               <div className="mb-6">
-                <label className="block font-mono text-[11px] tracking-[0.1em] uppercase text-ink-muted mb-2">
+ <label className="block text-[11px] tracking-[0.1em] uppercase text-ink-muted mb-2">
                   Message
                 </label>
                 <textarea
@@ -91,7 +91,7 @@ export default function ContactPage() {
               <div className="space-y-6">
                 {contactInfo.map((item) => (
                   <div key={item.label} className="pt-5 border-t border-line-strong">
-                    <span className="block font-mono text-[11px] tracking-[0.1em] uppercase text-ink-muted mb-1.5">
+ <span className="block text-[11px] tracking-[0.1em] uppercase text-ink-muted mb-1.5">
                       {item.label}
                     </span>
                     <span className="font-display font-[700] text-xl tracking-[-0.02em]">{item.value}</span>

@@ -238,7 +238,7 @@ export default function ChatWidget() {
               </div>
               <div>
                 <div className="font-display font-[600] text-sm">CascadX Assistant</div>
-                <div className="font-mono text-[10px] text-ink-muted tracking-[0.06em] uppercase">Online</div>
+ <div className="text-[10px] text-ink-muted tracking-[0.06em] uppercase">Online</div>
               </div>
             </div>
             <button onClick={() => setOpen(false)} className="w-8 h-8 rounded-lg hover:bg-white/[0.06] grid place-items-center transition-colors" aria-label="Close chat">
@@ -285,9 +285,9 @@ export default function ChatWidget() {
                         }`}
                       >
                         {sel && <span className="w-1.5 h-1.5 rounded-full bg-accent absolute -top-0.5" />}
-                        <span className="font-mono text-[10px] uppercase text-ink-muted">{dayNames[d.getDay()]}</span>
+ <span className="text-[10px] uppercase text-ink-muted">{dayNames[d.getDay()]}</span>
                         <span className="font-display font-[700] text-[20px] leading-none">{d.getDate()}</span>
-                        <span className="font-mono text-[10px] uppercase text-ink-muted">{monthNames[d.getMonth()]}</span>
+ <span className="text-[10px] uppercase text-ink-muted">{monthNames[d.getMonth()]}</span>
                       </button>
                     );
                   })}

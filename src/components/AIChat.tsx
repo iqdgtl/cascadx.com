@@ -84,7 +84,7 @@ export default function AIChat() {
                   </div>
                 </div>
               </div>
-              <div className="flex items-center gap-[7px] font-mono text-[11px] tracking-[0.08em] uppercase" style={{ color: "#8a7468" }}>
+ <div className="flex items-center gap-[7px] text-[11px] tracking-[0.08em] uppercase" style={{ color: "#8a7468" }}>
                 <span className="w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--accent)] animate-[pulse_1.6s_ease-in-out_infinite]" />
                 Online
               </div>

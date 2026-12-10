@@ -55,14 +55,14 @@ export default function SignalsDashboard() {
               <h4 className="m-0 font-display font-[700] text-[18px] tracking-[-0.02em]" style={{ color: "#2a1f1c" }}>
                 Approval Rate · Last 24h
               </h4>
-              <div className="font-mono text-[11px] tracking-[0.08em] uppercase" style={{ color: "#8a7468" }}>LIVE</div>
+ <div className="text-[11px] tracking-[0.08em] uppercase" style={{ color: "#8a7468" }}>LIVE</div>
             </div>
 
             {/* Metrics */}
             <div className="grid grid-cols-3 gap-3.5">
               {metrics.map((m) => (
                 <div key={m.k} className="p-3.5 bg-surface-sub rounded-[var(--radius)] border border-line">
-                  <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-ink-muted mb-1.5">{m.k}</div>
+ <div className="text-[10.5px] tracking-[0.1em] uppercase text-ink-muted mb-1.5">{m.k}</div>
                   <div className="font-display font-[700] text-[26px] tracking-[-0.02em]">{m.v}</div>
                   <div className={`font-mono text-[11px] mt-0.5 ${m.down ? "text-warn" : "text-accent-deep"}`}>{m.d}</div>
                 </div>
@@ -132,7 +132,7 @@ export default function SignalsDashboard() {
                   <strong className="block font-display font-[700] text-[42px] tracking-[-0.02em] text-ink">
                     {kpi.value}
                   </strong>
-                  <span className="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-muted">
+ <span className="text-[11px] tracking-[0.1em] uppercase text-ink-muted">
                     {kpi.label}
                   </span>
                 </div>

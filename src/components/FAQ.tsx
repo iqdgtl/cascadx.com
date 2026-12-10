@@ -39,7 +39,7 @@ export default function FAQ({ kicker, title, items }: { kicker: string; title: R
   return (
     <section className="relative z-[2] py-14 md:py-[100px] px-5 md:px-7">
       <div className="max-w-[800px] mx-auto">
-        <div className="flex items-center gap-3 font-mono text-[11.5px] tracking-[0.14em] uppercase text-accent-deep mb-[18px]">
+ <div className="flex items-center gap-3 text-[11.5px] tracking-[0.14em] uppercase text-accent-deep mb-[18px]">
           <span className="w-7 h-px bg-accent" />{kicker}
         </div>
         <h2 className="font-display font-[700] text-[clamp(28px,3.5vw,44px)] leading-[1.1] tracking-[-0.03em] mb-10">{title}</h2>

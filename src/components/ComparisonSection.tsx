@@ -23,7 +23,7 @@ export default function ComparisonSection({ kicker, title, before, after }: Comp
   return (
     <section className="relative z-[2] py-[100px] px-7 bg-bg-alt" ref={ref}>
       <div className="max-w-[var(--max)] mx-auto">
-        <div className="flex items-center gap-3 font-mono text-[11.5px] tracking-[0.14em] uppercase text-accent-deep mb-[18px]">
+ <div className="flex items-center gap-3 text-[11.5px] tracking-[0.14em] uppercase text-accent-deep mb-[18px]">
           <span className="w-7 h-px bg-accent" />{kicker}
         </div>
         <h2 className="font-display font-[700] text-[clamp(28px,3.5vw,44px)] leading-[1.1] tracking-[-0.03em] mb-12">{title}</h2>
@@ -36,7 +36,7 @@ export default function ComparisonSection({ kicker, title, before, after }: Comp
           >
             <div className="flex items-center gap-2 mb-5">
               <span className="w-2.5 h-2.5 rounded-full bg-warn" />
-              <span className="font-mono text-[11px] tracking-[0.08em] uppercase text-warn">{before.heading}</span>
+ <span className="text-[11px] tracking-[0.08em] uppercase text-warn">{before.heading}</span>
             </div>
             <ul className="space-y-3">
               {before.items.map((item, i) => (
@@ -55,7 +55,7 @@ export default function ComparisonSection({ kicker, title, before, after }: Comp
           >
             <div className="flex items-center gap-2 mb-5">
               <span className="w-2.5 h-2.5 rounded-full bg-accent" />
-              <span className="font-mono text-[11px] tracking-[0.08em] uppercase text-accent">{after.heading}</span>
+ <span className="text-[11px] tracking-[0.08em] uppercase text-accent">{after.heading}</span>
             </div>
             <ul className="space-y-3">
               {after.items.map((item, i) => (

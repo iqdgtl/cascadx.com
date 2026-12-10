@@ -64,7 +64,7 @@ export default function EvolutionTimeline({ theme }: { theme: ReelTheme }) {
                   {isCx && <span className="text-[10px] font-mono font-bold" style={{ color: theme.bg }}>CX</span>}
                 </div>
                 <span className="font-mono text-[11px] mt-3 tracking-[0.06em]" style={{ color: nodeColor(y.shade, isCx) }}>{y.year}</span>
-                <span className="font-mono text-[10px] mt-1 uppercase tracking-[0.08em]" style={{ color: nodeColor(y.shade, isCx) }}>{y.label}</span>
+ <span className="text-[10px] mt-1 uppercase tracking-[0.08em]" style={{ color: nodeColor(y.shade, isCx) }}>{y.label}</span>
               </div>
             );
           })}

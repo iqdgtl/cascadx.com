@@ -101,7 +101,7 @@ export default function Page() {
                   <div className="font-display font-[800] text-[42px] tracking-[-0.03em]" style={{ color: pastel.accent }}>
                     {counterVal.toFixed(1)}%
                   </div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.08em] mt-1" style={{ color: pastel.inkSoft }}>Approval rate</div>
+ <div className="text-[11px] uppercase tracking-[0.08em] mt-1" style={{ color: pastel.inkSoft }}>Approval rate</div>
                 </div>
               )}
               {/* Revenue */}
@@ -110,7 +110,7 @@ export default function Page() {
                   <div className="font-display font-[800] text-[42px] tracking-[-0.03em]" style={{ color: pastel.ink }}>
                     +${revVal.toLocaleString()}
                   </div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.08em] mt-1" style={{ color: pastel.inkSoft }}>Captured this hour</div>
+ <div className="text-[11px] uppercase tracking-[0.08em] mt-1" style={{ color: pastel.inkSoft }}>Captured this hour</div>
                 </div>
               )}
             </div>

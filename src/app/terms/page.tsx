@@ -31,7 +31,7 @@ export default function TermsPage() {
           {/* Sticky sidebar TOC */}
           <aside className="hidden lg:block w-[220px] shrink-0">
             <div className="sticky top-24">
-              <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted mb-4">On this page</div>
+ <div className="text-[10px] uppercase tracking-[0.1em] text-ink-muted mb-4">On this page</div>
               <nav className="flex flex-col gap-2">
                 {sections.map((s) => (
                   <a key={s.id} href={`#${s.id}`} className="text-sm text-ink-muted hover:text-ink transition-colors leading-snug">

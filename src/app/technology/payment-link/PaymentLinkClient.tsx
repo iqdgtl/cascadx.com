@@ -112,7 +112,7 @@ function StepCard({ s, i }: { s: Step; i: number }) {
         <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#ff8a5c] to-[#e8471b] flex items-center justify-center text-white shadow-[0_6px_20px_-6px_rgba(255,106,61,0.5)]">
           {s.icon}
         </div>
-        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">{s.num}</span>
+ <span className="text-[11px] uppercase tracking-[0.12em] text-ink-muted">{s.num}</span>
       </div>
       <div className="font-display font-[700] text-[22px] leading-tight mb-3 tracking-[-0.02em]">{s.title}</div>
       <p className="text-ink-soft leading-relaxed text-[15px] m-0">{s.body}</p>
@@ -192,7 +192,7 @@ function CheckoutMockup() {
             Pay ฿ 2,490.00
           </button>
           {/* Footer */}
-          <div className="flex items-center justify-center gap-1.5 text-[10px] text-ink-muted font-mono uppercase tracking-[0.1em]">
+ <div className="flex items-center justify-center gap-1.5 text-[10px] text-ink-muted uppercase tracking-[0.1em]">
             <ShieldIcon />
             <span>Secured by</span>
             <span className="font-display font-[800] text-ink tracking-[-0.02em]">CascadX<span className="inline-block w-1 h-1 rounded-full bg-accent ml-0.5 align-middle" /></span>
@@ -242,7 +242,7 @@ function FeatureCard({ f, i }: { f: Feature; i: number }) {
       <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-5">
         {f.icon}
       </div>
-      <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent-deep mb-2">{f.kicker}</div>
+ <div className="text-[11px] uppercase tracking-[0.08em] text-accent-deep mb-2">{f.kicker}</div>
       <div className="font-display font-[700] text-[22px] leading-tight mb-3 tracking-[-0.02em]">{f.title}</div>
       <p className="text-ink-soft leading-relaxed text-[14px] m-0">{f.body}</p>
     </div>
@@ -347,7 +347,7 @@ export default function PaymentLinkClient() {
       <section id="how-it-works" className="relative py-20 md:py-28 px-5 md:px-7 bg-bg-alt">
         <div className="max-w-[var(--max)] mx-auto">
           <div className="text-center mb-14 max-w-[760px] mx-auto">
-            <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent-deep mb-3">Sell online — without a website</div>
+ <div className="text-[11px] uppercase tracking-[0.1em] text-accent-deep mb-3">Sell online — without a website</div>
             <h2 className="font-display font-[800] text-[clamp(32px,4.5vw,54px)] leading-[1.08] tracking-[-0.03em] mb-5">
               From setup to selling, <em className="not-italic accent-sweep">in hours</em>.
             </h2>
@@ -363,7 +363,7 @@ export default function PaymentLinkClient() {
       <section className="relative py-20 md:py-28 px-5 md:px-7">
         <div className="max-w-[var(--max)] mx-auto">
           <div className="text-center mb-14 max-w-[720px] mx-auto">
-            <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent-deep mb-3">What makes it different</div>
+ <div className="text-[11px] uppercase tracking-[0.1em] text-accent-deep mb-3">What makes it different</div>
             <h2 className="font-display font-[800] text-[clamp(32px,4.5vw,54px)] leading-[1.08] tracking-[-0.03em] mb-5">
               Not another hosted <em className="not-italic accent-sweep">checkout page</em>.
             </h2>
@@ -379,7 +379,7 @@ export default function PaymentLinkClient() {
       <section className="relative py-20 md:py-28 px-5 md:px-7 bg-bg-alt">
         <div className="max-w-[var(--max)] mx-auto">
           <div className="text-center mb-14 max-w-[720px] mx-auto">
-            <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent-deep mb-3">For teams, not just engineers</div>
+ <div className="text-[11px] uppercase tracking-[0.1em] text-accent-deep mb-3">For teams, not just engineers</div>
             <h2 className="font-display font-[800] text-[clamp(32px,4.5vw,54px)] leading-[1.08] tracking-[-0.03em] mb-5">
               Your sales ops can spin up <em className="not-italic accent-sweep">one-off links</em>. Your devs get a full API.
             </h2>
@@ -394,7 +394,7 @@ export default function PaymentLinkClient() {
       {/* TRUST / PILOT */}
       <section className="relative py-20 md:py-28 px-5 md:px-7">
         <div className="max-w-[var(--max)] mx-auto text-center">
-          <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent-deep mb-3">In pilot now</div>
+ <div className="text-[11px] uppercase tracking-[0.1em] text-accent-deep mb-3">In pilot now</div>
           <h2 className="font-display font-[800] text-[clamp(28px,4vw,44px)] leading-[1.1] tracking-[-0.03em] mb-5 max-w-[720px] mx-auto">
             Running with iGaming and high-risk operators across <em className="not-italic accent-sweep">Thailand, Vietnam, and the Philippines</em>.
           </h2>

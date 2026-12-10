@@ -183,7 +183,7 @@ function FeaturedAI({ item, onClick }: { item: NonNullable<RichGroup["featured"]
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-0.5">
             {item.kicker && (
-              <span className="text-[10px] font-mono uppercase tracking-[0.1em] text-white/60">{item.kicker}</span>
+ <span className="text-[10px] uppercase tracking-[0.1em] text-white/60">{item.kicker}</span>
             )}
             {item.badge && (
               <span className="relative inline-flex items-center px-1.5 py-[2px] rounded-full text-[9px] font-bold tracking-wide text-[#0a0c0b]" style={{ background: "#4ade80" }}>
@@ -223,7 +223,7 @@ function LiveBar() {
         <span className="absolute w-2 h-2 rounded-full" style={{ background: "#4ade80", animation: "nav-pulse-ring 1.8s ease-out infinite" }} />
         <span className="relative w-1.5 h-1.5 rounded-full" style={{ background: "#4ade80", boxShadow: "0 0 6px #4ade80" }} />
       </span>
-      <span className="text-[10.5px] font-mono uppercase tracking-[0.08em] text-ink-muted">
+ <span className="text-[10.5px] uppercase tracking-[0.08em] text-ink-muted">
         Live · <span className="text-ink-soft font-semibold">2,847</span> decisions/min across <span className="text-ink-soft font-semibold">1,000+</span> acquirers
       </span>
     </div>

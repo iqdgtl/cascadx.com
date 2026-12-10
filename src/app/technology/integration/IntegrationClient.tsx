@@ -189,7 +189,7 @@ function HeroTerminal() {
             <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
             <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
           </div>
-          <div className="font-mono text-[10px] text-white/40 uppercase tracking-wider">POST /v1/charges</div>
+ <div className="text-[10px] text-white/40 uppercase tracking-wider">POST /v1/charges</div>
           <button onClick={copy} className="flex items-center gap-1.5 px-2 py-1 rounded text-white/60 hover:text-white hover:bg-white/5 transition">
             {copied ? <><span className="text-[#4ade80]"><CheckIcon /></span><span className="text-[10px] font-mono text-[#4ade80]">Copied</span></> : <><CopyIcon /><span className="text-[10px] font-mono">Copy</span></>}
           </button>
@@ -279,7 +279,7 @@ function FeatCard({ f, i }: { f: Feat; i: number }) {
         <div className="w-14 h-14 rounded-xl flex items-center justify-center text-white mb-5 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[-6deg]" style={{background: f.grad, boxShadow: `0 8px 24px -8px ${f.glow}`}}>
           {f.icon}
         </div>
-        <div className="font-mono text-[11px] uppercase tracking-[0.08em] mb-2" style={{background: f.grad, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>{f.kicker}</div>
+ <div className="text-[11px] uppercase tracking-[0.08em] mb-2" style={{background: f.grad, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>{f.kicker}</div>
         <div className="font-display font-[700] text-[22px] leading-tight mb-3 tracking-[-0.02em]">{f.title}</div>
         <p className="text-ink-soft leading-relaxed text-[14px] m-0">{f.body}</p>
       </div>
@@ -310,7 +310,7 @@ function StepCard({ s, i }: { s: typeof steps[0]; i: number }) {
       <div className="flex-1">
         <div className="flex items-center justify-between gap-3 mb-1.5">
           <div className="font-display font-[700] text-[18px] leading-tight tracking-[-0.01em]">{s.label}</div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted px-2 py-0.5 rounded-full border border-line shrink-0">{s.time}</span>
+ <span className="text-[10px] uppercase tracking-[0.08em] text-ink-muted px-2 py-0.5 rounded-full border border-line shrink-0">{s.time}</span>
         </div>
         <p className="text-ink-soft leading-relaxed text-[14px] m-0">{s.body}</p>
       </div>
@@ -335,7 +335,7 @@ function StatsRow() {
       ].map((s, i) => (
         <div key={i} className="text-center">
           <div className="font-display font-[800] text-[clamp(32px,4vw,44px)] leading-none mb-2" style={{background: s.grad, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>{s.v}</div>
-          <div className="text-[13px] text-ink-muted font-mono uppercase tracking-[0.06em]">{s.l}</div>
+ <div className="text-[13px] text-ink-muted uppercase tracking-[0.06em]">{s.l}</div>
         </div>
       ))}
     </div>
@@ -424,7 +424,7 @@ export default function IntegrationClient() {
         <Blobs />
         <div className="relative max-w-[var(--max)] mx-auto">
           <div className="text-center mb-14 max-w-[720px] mx-auto">
-            <div className="inline-block font-mono text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(20,184,166,0.1)", color: "#0d9488"}}>What you get</div>
+ <div className="inline-block text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(20,184,166,0.1)", color: "#0d9488"}}>What you get</div>
             <h2 className="font-display font-[800] text-[clamp(32px,4.5vw,54px)] leading-[1.08] tracking-[-0.03em] mb-5">
               Four things every integration <em className="not-italic accent-sweep">needs</em>.
             </h2>
@@ -440,7 +440,7 @@ export default function IntegrationClient() {
         <Blobs />
         <div className="relative max-w-[var(--max)] mx-auto grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12">
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <div className="inline-block font-mono text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(168,85,247,0.1)", color: "#9333ea"}}>Go-live timeline</div>
+ <div className="inline-block text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(168,85,247,0.1)", color: "#9333ea"}}>Go-live timeline</div>
             <h2 className="font-display font-[800] text-[clamp(32px,4.5vw,54px)] leading-[1.08] tracking-[-0.03em] mb-5">
               Sandbox to <em className="not-italic accent-sweep">production</em>, same day.
             </h2>
@@ -463,7 +463,7 @@ export default function IntegrationClient() {
         <Blobs />
         <div className="relative max-w-[var(--max)] mx-auto">
           <div className="text-center mb-10 max-w-[720px] mx-auto">
-            <div className="inline-block font-mono text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(255,106,61,0.1)", color: "#e8471b"}}>Built for scale</div>
+ <div className="inline-block text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(255,106,61,0.1)", color: "#e8471b"}}>Built for scale</div>
             <h2 className="font-display font-[800] text-[clamp(28px,3.5vw,42px)] leading-[1.1] tracking-[-0.03em]">
               A platform your <em className="not-italic accent-sweep">infra team</em> can trust.
             </h2>
@@ -484,7 +484,7 @@ export default function IntegrationClient() {
         <Blobs />
         <div className="relative max-w-[var(--max)] mx-auto">
           <div className="text-center mb-10 max-w-[720px] mx-auto">
-            <div className="inline-block font-mono text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(245,158,11,0.1)", color: "#d97706"}}>Developer resources</div>
+ <div className="inline-block text-[11px] uppercase tracking-[0.1em] mb-3 px-2.5 py-1 rounded-full" style={{background: "rgba(245,158,11,0.1)", color: "#d97706"}}>Developer resources</div>
             <h2 className="font-display font-[800] text-[clamp(28px,3.5vw,42px)] leading-[1.1] tracking-[-0.03em]">
               Everything a <em className="not-italic accent-sweep">dev team</em> would want.
             </h2>

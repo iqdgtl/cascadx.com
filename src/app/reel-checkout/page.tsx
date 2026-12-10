@@ -32,7 +32,7 @@ function CardStep({ active }: { active: boolean }) {
     <div className="w-full max-w-[340px] mx-auto">
       {/* Big background number */}
       <span className="absolute top-4 right-6 font-display font-[800] text-[200px] leading-none text-[#ff6a3d] opacity-[0.06] select-none pointer-events-none">01</span>
-      <div className="font-mono text-[10px] tracking-[0.1em] uppercase text-ink-muted mb-4">Step 01 · Customer pays</div>
+ <div className="text-[10px] tracking-[0.1em] uppercase text-ink-muted mb-4">Step 01 · Customer pays</div>
       {/* Card */}
       <div className="relative w-full h-[200px] bg-gradient-to-br from-[#1a0f0a] from-0% to-[#1a2622] to-0% rounded-[14px] p-6 flex flex-col justify-between overflow-hidden" style={{ background: "linear-gradient(135deg, #faf8f2 0%, #1a2622 100%)" }}>
         <div className="absolute top-0 left-0 right-0 h-1 bg-[#ff6a3d]" />
@@ -48,13 +48,13 @@ function CardStep({ active }: { active: boolean }) {
           {cursorPos >= 0 && <span className="inline-block w-[2px] h-[20px] bg-[#ff6a3d] ml-[1px] align-middle animate-[pulse_0.8s_step-end_infinite]" />}
         </div>
         <div className="flex justify-between items-end">
-          <div><div className="font-mono text-[8px] uppercase tracking-[0.1em] text-white/35 mb-0.5">Cardholder Name</div><div className="font-display font-medium text-[13px] text-white/70">ALEX MERCER</div></div>
-          <div className="text-right"><div className="font-mono text-[8px] uppercase tracking-[0.1em] text-white/35 mb-0.5">Valid Thru</div><div className="font-display font-medium text-[13px] text-white/70">12/28</div></div>
+ <div><div className="text-[8px] uppercase tracking-[0.1em] text-white/35 mb-0.5">Cardholder Name</div><div className="font-display font-medium text-[13px] text-white/70">ALEX MERCER</div></div>
+ <div className="text-right"><div className="text-[8px] uppercase tracking-[0.1em] text-white/35 mb-0.5">Valid Thru</div><div className="font-display font-medium text-[13px] text-white/70">12/28</div></div>
         </div>
       </div>
       <div className="flex items-center justify-between mt-5 pt-4 border-t border-white/[0.08]">
         <div><h4 className="font-display font-[700] text-[22px] tracking-[-0.02em] mb-0.5 text-[#1a0f0a]">Card details captured</h4><p className="text-sm text-[#7a8178]">Card details captured at checkout</p></div>
-        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-mono tracking-[0.06em] uppercase border bg-[#faf8f2] border-white/[0.08] text-[#7a8178]">Received</span>
+ <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] tracking-[0.06em] uppercase border bg-[#faf8f2] border-white/[0.08] text-[#7a8178]">Received</span>
       </div>
     </div>
   );
@@ -80,7 +80,7 @@ function RoutingStep({ active }: { active: boolean }) {
   return (
     <div className="w-full max-w-[340px] mx-auto">
       <span className="absolute top-4 right-6 font-display font-[800] text-[200px] leading-none text-[#ff6a3d] opacity-[0.06] select-none pointer-events-none">02</span>
-      <div className="font-mono text-[10px] tracking-[0.1em] uppercase text-ink-muted mb-4">Step 02 · CascadX routes</div>
+ <div className="text-[10px] tracking-[0.1em] uppercase text-ink-muted mb-4">Step 02 · CascadX routes</div>
       <div className="relative w-full h-[200px] flex items-center justify-center">
         <svg viewBox="0 0 280 180" className="absolute inset-0 w-full h-full pointer-events-none">
           {psps.map((psp, i) => {
@@ -110,7 +110,7 @@ function RoutingStep({ active }: { active: boolean }) {
       </div>
       <div className="flex items-center justify-between mt-5 pt-4 border-t border-white/[0.08]">
         <div><h4 className="font-display font-[700] text-[22px] tracking-[-0.02em] mb-0.5 text-[#1a0f0a]">AI picks the best PSP</h4><p className="text-sm text-[#7a8178]">AI picks the best PSP in &lt;40ms</p></div>
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono tracking-[0.06em] uppercase border bg-[rgba(255, 106, 61,0.1)] border-[#ff6a3d] text-[#b35a3e]"><span className="w-1.5 h-1.5 rounded-full bg-[#b35a3e] animate-[pulse_1.6s_ease-in-out_infinite]" />Routing</span>
+ <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] tracking-[0.06em] uppercase border bg-[rgba(255, 106, 61,0.1)] border-[#ff6a3d] text-[#b35a3e]"><span className="w-1.5 h-1.5 rounded-full bg-[#b35a3e] animate-[pulse_1.6s_ease-in-out_infinite]" />Routing</span>
       </div>
     </div>
   );
@@ -134,7 +134,7 @@ function SuccessStep({ active }: { active: boolean }) {
   return (
     <div className="w-full max-w-[340px] mx-auto">
       <span className="absolute top-4 right-6 font-display font-[800] text-[200px] leading-none text-[#ff6a3d] opacity-[0.06] select-none pointer-events-none">03</span>
-      <div className="font-mono text-[10px] tracking-[0.1em] uppercase text-ink-muted mb-4">Step 03 · Payment approved</div>
+ <div className="text-[10px] tracking-[0.1em] uppercase text-ink-muted mb-4">Step 03 · Payment approved</div>
       <div className="relative w-full h-[200px] flex flex-col items-center justify-center gap-4">
         {/* Confetti */}
         {[0, 1, 2, 3].map((i) => {
@@ -154,7 +154,7 @@ function SuccessStep({ active }: { active: boolean }) {
       </div>
       <div className="flex items-center justify-between mt-5 pt-4 border-t border-white/[0.08]">
         <div><h4 className="font-display font-[700] text-[22px] tracking-[-0.02em] mb-0.5 text-[#1a0f0a]">Transaction captured</h4><p className="text-sm text-[#7a8178]">Transaction captured</p></div>
-        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-mono tracking-[0.06em] uppercase border bg-[#ff6a3d] text-[#faf8f2] animate-[pulse_2s_ease-in-out_infinite]">Approved</span>
+ <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] tracking-[0.06em] uppercase border bg-[#ff6a3d] text-[#faf8f2] animate-[pulse_2s_ease-in-out_infinite]">Approved</span>
       </div>
     </div>
   );

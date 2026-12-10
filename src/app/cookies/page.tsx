@@ -62,7 +62,7 @@ export default function CookiesPage() {
                 <div>
                   <div className="font-display font-[600] text-base mb-1">{cat.name}</div>
                   <p className="text-sm text-ink-soft leading-relaxed m-0">{cat.description}</p>
-                  {cat.required && <span className="font-mono text-[10px] text-ink-muted uppercase tracking-[0.08em] mt-2 inline-block">Always active</span>}
+ {cat.required && <span className="text-[10px] text-ink-muted uppercase tracking-[0.08em] mt-2 inline-block">Always active</span>}
                 </div>
                 <Toggle on={settings[cat.id]} disabled={cat.required} onToggle={() => toggle(cat.id)} />
               </div>
@@ -88,10 +88,10 @@ export default function CookiesPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-line">
-                  <th className="text-left px-5 py-3 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">Cookie</th>
-                  <th className="text-left px-5 py-3 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">Category</th>
-                  <th className="text-left px-5 py-3 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">Purpose</th>
-                  <th className="text-left px-5 py-3 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">Duration</th>
+ <th className="text-left px-5 py-3 text-[10px] uppercase tracking-[0.1em] text-ink-muted">Cookie</th>
+ <th className="text-left px-5 py-3 text-[10px] uppercase tracking-[0.1em] text-ink-muted">Category</th>
+ <th className="text-left px-5 py-3 text-[10px] uppercase tracking-[0.1em] text-ink-muted">Purpose</th>
+ <th className="text-left px-5 py-3 text-[10px] uppercase tracking-[0.1em] text-ink-muted">Duration</th>
                 </tr>
               </thead>
               <tbody>

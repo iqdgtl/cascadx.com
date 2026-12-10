@@ -158,14 +158,14 @@ export default function Page() {
         <div className="absolute top-[6%] left-0 right-0 px-4 flex gap-3" style={{ opacity: bootP, zIndex: 5 }}>
           {/* Recovered */}
           <div className="flex-1 rounded-xl p-4" style={{ background: "#f0ebe0", border: "1px solid rgba(26,15,10,0.08)" }}>
-            <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#7a8178] mb-2">Recovered</div>
+ <div className="text-[10px] uppercase tracking-[0.08em] text-[#7a8178] mb-2">Recovered</div>
             <div className="font-display font-[700] text-[24px] text-[#ff6a3d] tracking-[-0.02em]">
               ${targetRecovered.toLocaleString()}
             </div>
           </div>
           {/* Approval */}
           <div className="flex-1 rounded-xl p-4" style={{ background: "#f0ebe0", border: "1px solid rgba(26,15,10,0.08)" }}>
-            <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#7a8178] mb-2">Approval</div>
+ <div className="text-[10px] uppercase tracking-[0.08em] text-[#7a8178] mb-2">Approval</div>
             <div className="font-display font-[700] text-[24px] text-[#1a0f0a] tracking-[-0.02em]">
               {dayProgress > 0.05 ? `${approvalRate.toFixed(1)}%` : "--"}
             </div>
@@ -223,7 +223,7 @@ export default function Page() {
               boxShadow: "0 20px 60px rgba(0,0,0,0.4)",
               transform: `scale(${0.95 + 0.05 * summaryP})`,
             }}>
-              <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#ff6a3d] mb-4">End of day</div>
+ <div className="text-[11px] uppercase tracking-[0.1em] text-[#ff6a3d] mb-4">End of day</div>
               <div className="font-display font-[800] text-[56px] text-[#1a0f0a] tracking-[-0.03em] leading-none">1,247</div>
               <div className="font-mono text-[13px] text-[#7a8178] mt-2 mb-6">transactions recovered</div>
               <div className="space-y-3 text-left">

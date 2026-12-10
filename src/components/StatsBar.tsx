@@ -34,7 +34,7 @@ function StatItem({ stat, trigger, delay }: { stat: Stat; trigger: boolean; dela
       <div className="font-display font-[800] text-[clamp(32px,4vw,48px)] tracking-[-0.03em] text-ink leading-none mb-2">
         {stat.prefix}{count.toLocaleString()}{stat.suffix}
       </div>
-      <div className="font-mono text-[11px] tracking-[0.08em] uppercase text-ink-muted">{stat.label}</div>
+ <div className="text-[11px] tracking-[0.08em] uppercase text-ink-muted">{stat.label}</div>
     </div>
   );
 }
