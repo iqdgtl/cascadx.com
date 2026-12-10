@@ -119,9 +119,15 @@ export default function Hero() {
           }}>
             Payment recovery,{" "}
             <span style={{
-              color: "#ff6a3d",
+              background: "linear-gradient(90deg, #ff6a3d, #a855f7, #14b8a6, #ff6a3d)",
+              backgroundSize: "200% 100%",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+              color: "transparent",
               fontWeight: 600,
               fontStyle: "italic",
+              animation: "headline-glow 6s ease-in-out infinite",
             }}>for every business</span>.
           </h1>
 
@@ -177,6 +183,11 @@ export default function Hero() {
       </div>
 
       <style>{`
+        @keyframes headline-glow {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+        }
+
         /* ── Orb — terracotta only ─────────────────────── */
         .hero-orb {
           position: absolute;
