@@ -114,14 +114,15 @@ export default function Hero() {
             letterSpacing: "-0.035em",
             color: "#1a0f0a",
             margin: "0 0 28px",
-            maxWidth: "640px",
+            maxWidth: "820px",
             ...ta(200),
           }}>
             Payment recovery,{" "}
             <em className="not-italic accent-sweep" style={{
               fontStyle: "italic",
               fontWeight: 800,
-            }}>for every business</em>.
+              whiteSpace: "nowrap",
+            }}>for every business.</em>
           </h1>
 
           <p style={{
@@ -130,7 +131,7 @@ export default function Hero() {
             fontSize: "clamp(16px, 1.4vw, 19px)",
             lineHeight: 1.6,
             color: "rgba(26,15,10,0.65)",
-            maxWidth: "540px",
+            maxWidth: "600px",
             margin: "0 0 40px",
             letterSpacing: "-0.005em",
             ...ta(500),
