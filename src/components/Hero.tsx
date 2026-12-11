@@ -118,17 +118,10 @@ export default function Hero() {
             ...ta(200),
           }}>
             Payment recovery,{" "}
-            <span style={{
-              background: "linear-gradient(90deg, #ff6a3d, #a855f7, #14b8a6, #ff6a3d)",
-              backgroundSize: "200% 100%",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-              color: "transparent",
-              fontWeight: 600,
+            <em className="not-italic accent-sweep" style={{
               fontStyle: "italic",
-              animation: "headline-glow 6s ease-in-out infinite",
-            }}>for every business</span>.
+              fontWeight: 800,
+            }}>for every business</em>.
           </h1>
 
           <p style={{
@@ -183,10 +176,6 @@ export default function Hero() {
       </div>
 
       <style>{`
-        @keyframes headline-glow {
-          0%, 100% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-        }
 
         /* ── Orb — terracotta only ─────────────────────── */
         .hero-orb {
