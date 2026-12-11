@@ -65,7 +65,7 @@ const navGroups: RichGroup[] = [
     label: "Technology",
     kind: "wide",
     items: [
-      { label: "AI Routing", href: "/technology/ai-routing", desc: "Cascading across 1,000+ acquirers in ms",
+      { label: "Orchestration", href: "/technology/orchestration", desc: "One API into 1,000+ acquirers, smart cascading",
         icon: Ic.routing, grad: "linear-gradient(135deg, #ff8a5c, #e8471b)", glow: "rgba(255,106,61,0.45)" },
       { label: "Payment Links", href: "/technology/payment-link", desc: "Zero-code checkout with built-in cascade",
         icon: Ic.link, grad: "linear-gradient(135deg, #c084fc, #a855f7)", glow: "rgba(168,85,247,0.45)" },

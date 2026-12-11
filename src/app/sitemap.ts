@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/solutions/ecommerce`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/solutions/igaming`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/solutions/dating`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/technology/ai-routing`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/technology/orchestration`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/technology/integration`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/technology/payment-link`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/cascadx-ai`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },

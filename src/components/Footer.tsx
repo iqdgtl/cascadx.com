@@ -116,7 +116,7 @@ const footerColumns = [
     { label: "Dating", href: "/solutions/dating" },
   ]},
   { title: "Technology", links: [
-    { label: "AI Routing", href: "/technology/ai-routing" },
+    { label: "Orchestration", href: "/technology/orchestration" },
     { label: "Integration", href: "/technology/integration" },
     { label: "Payment Links", href: "/technology/payment-link" },
     { label: "CascadX AI", href: "/cascadx-ai" },

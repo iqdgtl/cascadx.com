@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
         destination: "/technology/payment-link",
         permanent: true,
       },
+      {
+        source: "/technology/ai-routing",
+        destination: "/technology/orchestration",
+        permanent: true,
+      },
     ];
   },
 };
