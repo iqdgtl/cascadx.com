@@ -51,45 +51,60 @@ function Particles() {
   );
 }
 
-// ── iPhone 15 Pro — Pure CSS, premium quality ────────────────────────────────
-// Fixed container dimensions: 280 × 580 (never changes, no size jump)
+// ── Premium iPhone (warm titanium, specular sweep, mouse-follow 3D tilt) ──────
+// Fixed container dimensions kept so PhoneScreen flow renders identically
 const FW = 248;
 const FH = 515;
 
 function PremiumIPhone() {
   return (
     <div style={{
-      // ROCK SOLID container — no transitions on width/height/opacity
       position: "relative",
       width: `${FW}px`,
       height: `${FH}px`,
     }}>
-      {/* ── Titanium frame (outer shell) ───────────────── */}
+      {/* ── Titanium frame (warm gold, matches site brand) ─ */}
       <div style={{
         position: "absolute",
         inset: 0,
         borderRadius: 50,
-        // Multi-stop premium titanium gradient
-        background: `
-          linear-gradient(135deg,
-            #2d2d2f 0%,
-            #4a4a4c 15%,
-            #6b6b6d 32%,
-            #3a3a3c 50%,
-            #2a2a2c 68%,
-            #4a4a4c 85%,
-            #38383a 100%
-          )
-        `,
+        background: `linear-gradient(135deg,
+          #e8d9c2 0%,
+          #b4a083 12%,
+          #8b7762 28%,
+          #d4c2a3 42%,
+          #7a6648 56%,
+          #c9b595 72%,
+          #a08c70 86%,
+          #6b5940 100%
+        )`,
         boxShadow: `
-          0 60px 80px -10px rgba(0,0,0,0.6),
-          0 30px 40px -10px rgba(0,0,0,0.4),
+          0 60px 90px -15px rgba(0,0,0,0.6),
+          0 30px 50px -10px rgba(232,71,27,0.22),
           0 0 0 1px rgba(0,0,0,0.5),
-          0 0 80px rgba(255, 106, 61,0.08)
+          0 0 80px rgba(255, 138, 92, 0.18)
         `,
       }} />
 
-      {/* ── Frame top highlight (specular) ─────────────── */}
+      {/* ── Specular sweep across titanium ─────────────── */}
+      <div aria-hidden="true" style={{
+        position: "absolute",
+        inset: 0,
+        borderRadius: 50,
+        overflow: "hidden",
+        pointerEvents: "none",
+        zIndex: 25,
+      }}>
+        <div style={{
+          position: "absolute",
+          top: 0, bottom: 0,
+          width: "35%",
+          background: "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 48%, rgba(255,255,255,0.12) 55%, transparent 100%)",
+          animation: "hero-phone-shimmer 8s ease-in-out infinite",
+        }} />
+      </div>
+
+      {/* ── Frame top highlight (specular arc) ─────────── */}
       <div style={{
         position: "absolute",
         top: 0,
@@ -97,23 +112,23 @@ function PremiumIPhone() {
         right: 20,
         height: 2,
         borderRadius: "50% 50% 0 0 / 100% 100% 0 0",
-        background: "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.35) 20%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0.35) 80%, transparent 100%)",
+        background: "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 20%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0.45) 80%, transparent 100%)",
         pointerEvents: "none",
-        zIndex: 20,
+        zIndex: 30,
       }} />
 
-      {/* ── Frame edge highlight (left + right edges) ──── */}
+      {/* ── Frame edge highlight ──────────────────────── */}
       <div style={{
         position: "absolute",
         inset: 0,
         borderRadius: 50,
         border: "1px solid transparent",
-        background: "linear-gradient(90deg, rgba(26,15,10,0.15) 0%, transparent 15%, transparent 85%, rgba(26,15,10,0.15) 100%)",
+        background: "linear-gradient(90deg, rgba(0,0,0,0.25) 0%, transparent 15%, transparent 85%, rgba(0,0,0,0.25) 100%)",
         pointerEvents: "none",
         zIndex: 20,
       }} />
 
-      {/* ── Screen bezel (inner black ring) ────────────── */}
+      {/* ── Inner black bezel ──────────────────────────── */}
       <div style={{
         position: "absolute",
         inset: 4,
@@ -131,7 +146,7 @@ function PremiumIPhone() {
       }}>
         <PhoneScreen />
 
-        {/* Screen glass reflection (over PhoneScreen) */}
+        {/* Screen glass reflection */}
         <div aria-hidden="true" style={{
           position: "absolute",
           inset: 0,
@@ -156,7 +171,6 @@ function PremiumIPhone() {
         zIndex: 30,
         boxShadow: "inset 0 0 0 0.5px #222",
       }}>
-        {/* Camera lens on right */}
         <div style={{
           position: "absolute",
           top: "50%",
@@ -174,7 +188,6 @@ function PremiumIPhone() {
             borderRadius: "50%",
             background: "radial-gradient(circle at 30% 30%, #1a1a1a 0%, #050505 70%)",
           }} />
-          {/* Lens glint */}
           <div style={{
             position: "absolute",
             top: 1.5,
@@ -182,12 +195,12 @@ function PremiumIPhone() {
             width: 2,
             height: 2,
             borderRadius: "50%",
-            background: "rgba(255,255,255,0.18)",
+            background: "rgba(255,255,255,0.22)",
           }} />
         </div>
       </div>
 
-      {/* ── Side buttons (left: Action, Volume Up, Volume Down) ── */}
+      {/* ── Side buttons (warm titanium to match frame) ── */}
       {/* Action button */}
       <div style={{
         position: "absolute",
@@ -196,7 +209,7 @@ function PremiumIPhone() {
         width: 3,
         height: 28,
         borderRadius: "1.5px 0 0 1.5px",
-        background: "linear-gradient(90deg, #5a5a5c 0%, #8a8a8c 60%, #a8a8aa 100%)",
+        background: "linear-gradient(90deg, #7a6648 0%, #c9b595 60%, #e8d9c2 100%)",
         boxShadow: "0 0.5px 0 rgba(26,15,10,0.3) inset, 0 -0.5px 0 rgba(0,0,0,0.5) inset",
         zIndex: 5,
       }} />
@@ -209,7 +222,7 @@ function PremiumIPhone() {
         width: 3,
         height: 48,
         borderRadius: "1.5px 0 0 1.5px",
-        background: "linear-gradient(90deg, #5a5a5c 0%, #8a8a8c 60%, #a8a8aa 100%)",
+        background: "linear-gradient(90deg, #7a6648 0%, #c9b595 60%, #e8d9c2 100%)",
         boxShadow: "0 0.5px 0 rgba(26,15,10,0.3) inset, 0 -0.5px 0 rgba(0,0,0,0.5) inset",
         zIndex: 5,
       }} />
@@ -222,7 +235,7 @@ function PremiumIPhone() {
         width: 3,
         height: 48,
         borderRadius: "1.5px 0 0 1.5px",
-        background: "linear-gradient(90deg, #5a5a5c 0%, #8a8a8c 60%, #a8a8aa 100%)",
+        background: "linear-gradient(90deg, #7a6648 0%, #c9b595 60%, #e8d9c2 100%)",
         boxShadow: "0 0.5px 0 rgba(26,15,10,0.3) inset, 0 -0.5px 0 rgba(0,0,0,0.5) inset",
         zIndex: 5,
       }} />
@@ -235,7 +248,7 @@ function PremiumIPhone() {
         width: 3,
         height: 72,
         borderRadius: "0 1.5px 1.5px 0",
-        background: "linear-gradient(270deg, #5a5a5c 0%, #8a8a8c 60%, #a8a8aa 100%)",
+        background: "linear-gradient(270deg, #7a6648 0%, #c9b595 60%, #e8d9c2 100%)",
         boxShadow: "0 0.5px 0 rgba(26,15,10,0.3) inset, 0 -0.5px 0 rgba(0,0,0,0.5) inset",
         zIndex: 5,
       }} />
@@ -249,6 +262,10 @@ export default function HeroScene() {
   const startRef = useRef<number | null>(null);
   const rafRef   = useRef<number>(0);
 
+  // Mouse-follow 3D tilt on the phone
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const [mouseTilt, setMouseTilt] = useState<{ rx: number; ry: number } | null>(null);
+
   useEffect(() => {
     const tick = (ts: number) => {
       if (startRef.current === null) startRef.current = ts;
@@ -259,6 +276,30 @@ export default function HeroScene() {
     return () => cancelAnimationFrame(rafRef.current);
   }, []);
 
+  useEffect(() => {
+    const el = sceneRef.current;
+    if (!el) return;
+    const handleMove = (e: MouseEvent) => {
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (e.clientX - cx) / rect.width;
+      const dy = (e.clientY - cy) / rect.height;
+      const limit = 12;
+      setMouseTilt({
+        rx: Math.max(-limit, Math.min(limit, -dy * 18)),
+        ry: Math.max(-limit, Math.min(limit, dx * 20)),
+      });
+    };
+    const handleLeave = () => setMouseTilt(null);
+    el.addEventListener("mousemove", handleMove);
+    el.addEventListener("mouseleave", handleLeave);
+    return () => {
+      el.removeEventListener("mousemove", handleMove);
+      el.removeEventListener("mouseleave", handleLeave);
+    };
+  }, []);
+
   projection.rotate([(t / 90000) * 360, -15, 0]);
   const landPath = pathGen(land) ?? "";
   const gridPath = pathGen(graticule) ?? "";
@@ -266,10 +307,53 @@ export default function HeroScene() {
 
   return (
     <div
+      ref={sceneRef}
       className="hero-scene"
-      style={{ position: "relative", width: "100%", height: "100%", minHeight: "530px" }}
+      style={{ position: "relative", width: "100%", height: "100%", minHeight: "530px", perspective: "1800px" }}
     >
+      {/* Local keyframes */}
+      <style jsx global>{`
+        @keyframes hero-phone-shimmer {
+          0%   { transform: translateX(-120%) skewX(-18deg); }
+          100% { transform: translateX(380%)  skewX(-18deg); }
+        }
+        @keyframes hero-phone-float {
+          0%, 100% { transform: translate(-50%, calc(-50% + var(--phone-y, -30px))) rotateY(-6deg) rotateZ(-1deg); }
+          50%      { transform: translate(-50%, calc(-50% + var(--phone-y, -30px))) rotateY(6deg)  rotateZ(1deg); }
+        }
+        @keyframes hero-aurora-1 {
+          0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
+          50%      { opacity: 0.9; transform: translate(-50%, -50%) scale(1.12); }
+        }
+        @keyframes hero-aurora-2 {
+          0%, 100% { opacity: 0.4; transform: translate(-20%, 20%) scale(1); }
+          50%      { opacity: 0.75; transform: translate(-20%, 20%) scale(1.08); }
+        }
+      `}</style>
+
       <Particles />
+
+      {/* Aurora glow behind the phone */}
+      <div aria-hidden="true" style={{
+        position: "absolute",
+        left: "50%", top: "50%",
+        width: 460, height: 460,
+        background: "radial-gradient(circle, rgba(255,138,92,0.35) 0%, rgba(232,71,27,0.18) 30%, rgba(26,15,10,0) 65%)",
+        filter: "blur(40px)",
+        pointerEvents: "none",
+        zIndex: 3,
+        animation: "hero-aurora-1 7s ease-in-out infinite",
+      }} />
+      <div aria-hidden="true" style={{
+        position: "absolute",
+        left: "50%", top: "50%",
+        width: 300, height: 300,
+        background: "radial-gradient(circle, rgba(255,106,61,0.4) 0%, rgba(255,106,61,0) 65%)",
+        filter: "blur(50px)",
+        pointerEvents: "none",
+        zIndex: 3,
+        animation: "hero-aurora-2 9s ease-in-out infinite 2s",
+      }} />
 
       {/* Globe */}
       <svg
@@ -294,11 +378,16 @@ export default function HeroScene() {
         <path d={landPath} fill="none" stroke={ACCENT} strokeWidth="1.1" opacity="0.34" strokeLinejoin="round" />
       </svg>
 
-      {/* iPhone 15 Pro — centered, fixed size */}
+      {/* iPhone — centered, with 3D tilt (mouse follow when hovering, otherwise slow float) */}
       <div style={{
         position: "absolute",
         left: "50%", top: "50%",
-        transform: "translate(-50%, calc(-50% + var(--phone-y, -30px)))",
+        transform: mouseTilt
+          ? `translate(-50%, calc(-50% + var(--phone-y, -30px))) rotateX(${mouseTilt.rx}deg) rotateY(${mouseTilt.ry}deg)`
+          : "translate(-50%, calc(-50% + var(--phone-y, -30px)))",
+        transformStyle: "preserve-3d",
+        transition: mouseTilt ? "transform 200ms ease-out" : "transform 600ms ease-out",
+        animation: mouseTilt ? undefined : "hero-phone-float 10s ease-in-out infinite",
         zIndex: 10,
       }} className="hero-phone-wrap">
         {/* Ground shadow */}
