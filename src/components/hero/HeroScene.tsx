@@ -57,7 +57,7 @@ const FW = 248;
 const FH = 515;
 
 function PremiumIPhone() {
-  const DEPTH = 14;  // phone thickness (px)
+  const DEPTH = 10;  // phone thickness (px)
   const sideGrad = `linear-gradient(180deg,
     #7a6648 0%, #b4a083 8%, #e8d9c2 20%, #c9b595 50%, #a08c70 80%, #b4a083 92%, #7a6648 100%
   )`;
@@ -75,14 +75,13 @@ function PremiumIPhone() {
       {/* Right side (visible when phone rotates left / ry negative) */}
       <div aria-hidden="true" style={{
         position: "absolute",
-        top: 0,
+        top: 50,
         right: 0,
         width: `${DEPTH}px`,
-        height: `${FH}px`,
+        height: `${FH - 100}px`,
         transformOrigin: "left center",
         transform: `translateZ(-${DEPTH/2}px) rotateY(90deg)`,
         background: sideGrad,
-        borderRadius: "0 50px 50px 0",
         boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.15)",
       }}>
         <div style={{
@@ -90,20 +89,18 @@ function PremiumIPhone() {
           inset: 0,
           background: edgeHighlight,
           opacity: 0.4,
-          borderRadius: "inherit",
         }} />
       </div>
       {/* Left side (visible when phone rotates right) */}
       <div aria-hidden="true" style={{
         position: "absolute",
-        top: 0,
+        top: 50,
         left: 0,
         width: `${DEPTH}px`,
-        height: `${FH}px`,
+        height: `${FH - 100}px`,
         transformOrigin: "right center",
         transform: `translateZ(-${DEPTH/2}px) rotateY(-90deg)`,
         background: sideGrad,
-        borderRadius: "50px 0 0 50px",
         boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.15)",
       }}>
         <div style={{
@@ -111,37 +108,9 @@ function PremiumIPhone() {
           inset: 0,
           background: edgeHighlight,
           opacity: 0.4,
-          borderRadius: "inherit",
         }} />
       </div>
-      {/* Top edge */}
-      <div aria-hidden="true" style={{
-        position: "absolute",
-        top: 0,
-        left: 0,
-        right: 0,
-        height: `${DEPTH}px`,
-        transformOrigin: "center bottom",
-        transform: `translateZ(-${DEPTH/2}px) rotateX(-90deg)`,
-        background: `linear-gradient(90deg,
-          #7a6648 0%, #b4a083 10%, #e8d9c2 50%, #b4a083 90%, #7a6648 100%
-        )`,
-        borderRadius: `${DEPTH}px ${DEPTH}px 0 0`,
-      }} />
-      {/* Bottom edge */}
-      <div aria-hidden="true" style={{
-        position: "absolute",
-        bottom: 0,
-        left: 0,
-        right: 0,
-        height: `${DEPTH}px`,
-        transformOrigin: "center top",
-        transform: `translateZ(-${DEPTH/2}px) rotateX(90deg)`,
-        background: `linear-gradient(90deg,
-          #7a6648 0%, #b4a083 10%, #d4c2a3 50%, #b4a083 90%, #7a6648 100%
-        )`,
-        borderRadius: `0 0 ${DEPTH}px ${DEPTH}px`,
-      }} />
+
       {/* ── Titanium frame (warm gold, matches site brand) ─ */}
       <div style={{
         position: "absolute",
