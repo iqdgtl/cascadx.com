@@ -5,6 +5,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
+import PhoneFrame from "@/components/PhoneFrame";
 
 /* ──────────────────────── ICONS ──────────────────────── */
 const CreateIcon = () => (
@@ -128,77 +129,72 @@ function StepsFlow() {
   );
 }
 
-/* ──────────────────────── CHECKOUT MOCKUP (SVG/CSS) ──────────────────────── */
+/* ──────────────────────── CHECKOUT MOCKUP (iPhone) ──────────────────────── */
 function CheckoutMockup() {
   const { ref, visible } = useReveal<HTMLDivElement>();
   return (
     <div
       ref={ref}
-      className="max-w-[420px] mx-auto"
       style={{
         opacity: visible ? 1 : 0,
         transform: visible ? "translateY(0) scale(1)" : "translateY(30px) scale(0.98)",
         transition: "opacity 800ms ease-out, transform 800ms ease-out",
       }}
     >
-      <div className="rounded-[20px] overflow-hidden shadow-[0_40px_80px_-30px_rgba(0,0,0,0.45),0_12px_32px_-12px_rgba(255,106,61,0.25)] border border-line bg-[#faf8f2]">
-        {/* Browser chrome */}
-        <div className="flex items-center gap-1.5 px-4 py-3 bg-[#eceae2] border-b border-line">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#ff6a5a]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#f5bf50]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#4fc764]" />
-          <span className="ml-3 flex-1 text-[11px] text-ink-muted font-mono truncate">pay.thaioperator.com/<span className="text-accent">cx</span>/tx_8f3e</span>
-        </div>
-        {/* Checkout body */}
-        <div className="p-6 flex flex-col gap-5">
-          {/* Merchant header (placeholder) */}
-          <div className="flex items-center gap-3 pb-4 border-b border-line">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#2a2a2e] to-[#1c1c1f] flex items-center justify-center font-display font-[800] text-white text-[16px] tracking-[-0.03em]">T</div>
+      <PhoneFrame width={330} screenClassName="bg-[#faf8f2]">
+        <div className="px-4 pb-4 h-full flex flex-col gap-3 overflow-hidden">
+          {/* Merchant header */}
+          <div className="flex items-center gap-2.5 pb-2.5 border-b border-line">
+            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#2a2a2e] to-[#1c1c1f] flex items-center justify-center font-display font-[800] text-white text-[15px] tracking-[-0.03em]">T</div>
             <div>
-              <div className="font-display font-[700] text-[16px] leading-tight tracking-[-0.01em]">Thai Operator</div>
-              <div className="text-[11px] text-ink-muted">Secure checkout</div>
+              <div className="font-display font-[700] text-[14px] leading-tight tracking-[-0.01em]">Thai Operator</div>
+              <div className="text-[10px] text-ink-muted">Secure checkout</div>
             </div>
           </div>
+
           {/* Amount */}
           <div>
-            <div className="text-[11px] uppercase tracking-[0.1em] text-ink-muted mb-1 font-semibold">Amount due</div>
-            <div className="font-display font-[800] text-[38px] leading-none tracking-[-0.03em]">฿ 2,490<span className="text-[18px] text-ink-muted font-[600] ml-1">.00</span></div>
+            <div className="text-[9.5px] uppercase tracking-[0.1em] text-ink-muted mb-0.5 font-semibold">Amount due</div>
+            <div className="font-display font-[800] text-[32px] leading-none tracking-[-0.03em]">฿ 2,490<span className="text-[15px] text-ink-muted font-[600] ml-1">.00</span></div>
           </div>
-          {/* Payment methods — 4 rows */}
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-3 p-3 rounded-xl border border-accent bg-accent/[0.05] cursor-default">
-              <div className="w-8 h-8 rounded-md bg-white border border-line flex items-center justify-center text-[10px] font-black" style={{color: "#1a1f71"}}>VISA</div>
-              <div className="flex-1 text-[14px] font-medium">Card · Visa, Mastercard, Amex</div>
-              <div className="w-4 h-4 rounded-full border-2 border-accent flex items-center justify-center"><div className="w-2 h-2 rounded-full bg-accent" /></div>
+
+          {/* Payment methods */}
+          <div className="flex flex-col gap-1.5 flex-1 overflow-hidden">
+            <div className="flex items-center gap-2.5 p-2.5 rounded-xl border border-accent bg-accent/[0.05]">
+              <div className="w-7 h-7 rounded-md bg-white border border-line flex items-center justify-center text-[8px] font-black" style={{color: "#1a1f71"}}>VISA</div>
+              <div className="flex-1 text-[12px] font-medium">Card · Visa, MC, Amex</div>
+              <div className="w-3.5 h-3.5 rounded-full border-2 border-accent flex items-center justify-center"><div className="w-1.5 h-1.5 rounded-full bg-accent" /></div>
             </div>
-            <div className="flex items-center gap-3 p-3 rounded-xl border border-line cursor-default">
-              <div className="w-8 h-8 rounded-md flex items-center justify-center text-[8px] font-black text-white" style={{background: "#002d72"}}>PP</div>
-              <div className="flex-1 text-[14px]">PromptPay QR</div>
+            <div className="flex items-center gap-2.5 p-2.5 rounded-xl border border-line">
+              <div className="w-7 h-7 rounded-md flex items-center justify-center text-[7px] font-black text-white" style={{background: "#002d72"}}>PP</div>
+              <div className="flex-1 text-[12px]">PromptPay QR</div>
             </div>
-            <div className="flex items-center gap-3 p-3 rounded-xl border border-line cursor-default">
-              <div className="w-8 h-8 rounded-md flex items-center justify-center text-[9px] font-black text-white" style={{background: "#1677ff"}}>Ali</div>
-              <div className="flex-1 text-[14px]">Alipay</div>
+            <div className="flex items-center gap-2.5 p-2.5 rounded-xl border border-line">
+              <div className="w-7 h-7 rounded-md flex items-center justify-center text-[8px] font-black text-white" style={{background: "#1677ff"}}>Ali</div>
+              <div className="flex-1 text-[12px]">Alipay</div>
             </div>
-            <div className="flex items-center gap-3 p-3 rounded-xl border border-line cursor-default">
-              <div className="w-8 h-8 rounded-md flex items-center justify-center text-[8px] font-black text-white" style={{background: "#09b83e"}}>WeC</div>
-              <div className="flex-1 text-[14px]">WeChat Pay</div>
+            <div className="flex items-center gap-2.5 p-2.5 rounded-xl border border-line">
+              <div className="w-7 h-7 rounded-md flex items-center justify-center text-[7px] font-black text-white" style={{background: "#09b83e"}}>WeC</div>
+              <div className="flex-1 text-[12px]">WeChat Pay</div>
             </div>
           </div>
+
           {/* Pay button */}
           <button
-            className="w-full py-4 rounded-full font-display font-[700] text-[16px] text-white shadow-[0_8px_30px_-8px_rgba(255,106,61,0.55)] transition-transform hover:-translate-y-0.5"
+            className="w-full py-3 rounded-full font-display font-[700] text-[14px] text-white shadow-[0_8px_30px_-8px_rgba(255,106,61,0.55)]"
             style={{background: "linear-gradient(180deg, #ff8a5c 0%, #ff6a3d 50%, #e8471b 100%)"}}
           >
             Pay ฿ 2,490.00
           </button>
+
           {/* Footer */}
- <div className="flex items-center justify-center gap-1.5 text-[10px] text-ink-muted uppercase tracking-[0.1em]">
+          <div className="flex items-center justify-center gap-1.5 text-[9px] text-ink-muted uppercase tracking-[0.1em]">
             <ShieldIcon />
             <span>Secured by</span>
             <span className="font-display font-[800] text-ink tracking-[-0.02em]">CascadX<span className="inline-block w-1 h-1 rounded-full bg-accent ml-0.5 align-middle" /></span>
           </div>
         </div>
-      </div>
+      </PhoneFrame>
     </div>
   );
 }

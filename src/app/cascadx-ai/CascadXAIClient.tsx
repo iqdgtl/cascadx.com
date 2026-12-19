@@ -5,6 +5,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
+import PhoneFrame from "@/components/PhoneFrame";
 
 /* ─────────── ICONS ─────────── */
 const BoltIcon = () => (<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>);
@@ -251,10 +252,10 @@ function RoutingEngineViz() {
   );
 }
 
-/* ─────────── AGENT CHAT MOCKUP ─────────── */
+/* ─────────── AGENT CHAT MOCKUP (inside PhoneFrame) ─────────── */
 function AgentChatMockup() {
   const { ref, visible } = useReveal<HTMLDivElement>();
-  const [step, setStep] = useState(0); // 0: nothing · 1: user msg · 2: typing · 3: agent reply · 4: action card
+  const [step, setStep] = useState(0);
   useEffect(() => {
     if (!visible) return;
     const timers = [
@@ -270,30 +271,17 @@ function AgentChatMockup() {
   const typed = useTypewriter(agentFullText, step >= 3, 10);
 
   return (
-    <div
-      ref={ref}
-      className="relative max-w-[540px] mx-auto"
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(30px)",
-        transition: "opacity 800ms ease-out, transform 800ms ease-out",
-      }}
-    >
-      {/* Outer glow */}
-      <div className="absolute inset-0 rounded-[20px] pointer-events-none" style={{background: "linear-gradient(135deg, rgba(168,85,247,0.3), rgba(255,106,61,0.4))", filter: "blur(25px)", opacity: 0.4, animation: "pulseGlow 5s ease-in-out infinite"}} />
-
-      <div className="relative rounded-[20px] overflow-hidden shadow-[0_40px_80px_-30px_rgba(0,0,0,0.4)] border border-line bg-[#faf8f2]">
-        {/* Header with animated gradient bar on top */}
-        <div className="h-[3px] w-full" style={{background: "linear-gradient(90deg, #ff6a3d, #a855f7, #14b8a6, #ff6a3d)", backgroundSize: "200% 100%", animation: "gradientShift 4s linear infinite"}} />
-
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-line bg-[#eceae2]">
-          <div className="relative w-9 h-9 rounded-full flex items-center justify-center text-white" style={{background: "linear-gradient(135deg, #ff8a5c, #e8471b)"}}>
+    <div ref={ref} style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(30px)", transition: "opacity 800ms ease-out, transform 800ms ease-out" }}>
+      <PhoneFrame width={320} screenClassName="bg-[#050607]">
+        {/* App header */}
+        <div className="flex items-center gap-2.5 px-4 pt-1 pb-3 border-b border-white/5">
+          <div className="relative w-8 h-8 rounded-full flex items-center justify-center text-white shrink-0" style={{background: "linear-gradient(135deg, #ff8a5c, #e8471b)"}}>
             <div className="absolute inset-0 rounded-full" style={{background: "linear-gradient(135deg, #ff8a5c, #e8471b)", filter: "blur(6px)", opacity: 0.5, animation: "pulseGlow 2.5s ease-in-out infinite"}} />
             <div className="relative"><SparkleIcon /></div>
           </div>
-          <div>
-            <div className="font-display font-[700] text-[14px] leading-tight">CascadX Agent</div>
-            <div className="text-[11px] text-ink-muted flex items-center gap-1.5">
+          <div className="min-w-0">
+            <div className="font-display font-[700] text-[13px] leading-tight text-white">CascadX Agent</div>
+            <div className="text-[10px] text-white/60 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80]" style={{animation: "pulseGlow 1.8s ease-in-out infinite", boxShadow: "0 0 6px #4ade80"}} />
               Online · Watching your payments
             </div>
@@ -301,71 +289,60 @@ function AgentChatMockup() {
         </div>
 
         {/* Messages */}
-        <div className="p-5 space-y-3 min-h-[380px]">
-          {/* User asks */}
+        <div className="px-3.5 py-3 space-y-2.5 overflow-hidden" style={{height: "calc(100% - 115px)"}}>
           {step >= 1 && (
             <div className="flex justify-end" style={{animation: "slideInRight 400ms ease-out"}}>
-              <div className="max-w-[80%] bg-accent/10 border border-accent/20 text-ink px-4 py-2.5 rounded-2xl rounded-tr-sm text-[13.5px] leading-relaxed">
+              <div className="max-w-[80%] bg-accent/20 border border-accent/30 text-white px-3 py-2 rounded-2xl rounded-tr-sm text-[12px] leading-relaxed">
                 Why did Thai operator approvals drop last night?
               </div>
             </div>
           )}
-
-          {/* Typing indicator */}
           {step === 2 && (
-            <div className="flex items-start gap-2.5" style={{animation: "slideInLeft 300ms ease-out"}}>
-              <div className="w-6 h-6 rounded-full shrink-0 mt-1 flex items-center justify-center text-white" style={{background: "linear-gradient(135deg, #ff8a5c, #e8471b)"}}>
-                <SparkleIcon />
+            <div className="flex items-start gap-2" style={{animation: "slideInLeft 300ms ease-out"}}>
+              <div className="w-5 h-5 rounded-full shrink-0 mt-1 flex items-center justify-center text-white" style={{background: "linear-gradient(135deg, #ff8a5c, #e8471b)"}}>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.4 7.2L22 10l-7.6 2.8L12 20l-2.4-7.2L2 10l7.6-2.8z"/></svg>
               </div>
-              <div className="bg-white border border-line px-4 py-3 rounded-2xl rounded-tl-sm flex gap-1 items-center">
-                <span className="w-1.5 h-1.5 rounded-full bg-ink-muted" style={{animation: "typingDot 1.4s infinite ease-in-out 0s"}} />
-                <span className="w-1.5 h-1.5 rounded-full bg-ink-muted" style={{animation: "typingDot 1.4s infinite ease-in-out 0.2s"}} />
-                <span className="w-1.5 h-1.5 rounded-full bg-ink-muted" style={{animation: "typingDot 1.4s infinite ease-in-out 0.4s"}} />
+              <div className="bg-white/5 border border-white/10 px-3 py-2 rounded-2xl rounded-tl-sm flex gap-1 items-center">
+                <span className="w-1.5 h-1.5 rounded-full bg-white/60" style={{animation: "typingDot 1.4s infinite ease-in-out 0s"}} />
+                <span className="w-1.5 h-1.5 rounded-full bg-white/60" style={{animation: "typingDot 1.4s infinite ease-in-out 0.2s"}} />
+                <span className="w-1.5 h-1.5 rounded-full bg-white/60" style={{animation: "typingDot 1.4s infinite ease-in-out 0.4s"}} />
               </div>
             </div>
           )}
-
-          {/* Agent reply with typewriter */}
           {step >= 3 && (
-            <div className="flex items-start gap-2.5" style={{animation: "slideInLeft 400ms ease-out"}}>
-              <div className="w-6 h-6 rounded-full shrink-0 mt-1 flex items-center justify-center text-white" style={{background: "linear-gradient(135deg, #ff8a5c, #e8471b)"}}>
-                <SparkleIcon />
+            <div className="flex items-start gap-2" style={{animation: "slideInLeft 400ms ease-out"}}>
+              <div className="w-5 h-5 rounded-full shrink-0 mt-1 flex items-center justify-center text-white" style={{background: "linear-gradient(135deg, #ff8a5c, #e8471b)"}}>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.4 7.2L22 10l-7.6 2.8L12 20l-2.4-7.2L2 10l7.6-2.8z"/></svg>
               </div>
-              <div className="max-w-[85%] bg-white border border-line px-4 py-3 rounded-2xl rounded-tl-sm text-[13.5px] leading-relaxed">
+              <div className="max-w-[88%] bg-white/5 border border-white/10 px-3 py-2 rounded-2xl rounded-tl-sm text-[11.5px] leading-relaxed text-white/90">
                 {typed}
-                {typed.length < agentFullText.length && <span className="inline-block w-[2px] h-[14px] bg-accent ml-0.5 align-middle" style={{animation: "blink 0.8s step-end infinite"}} />}
+                {typed.length < agentFullText.length && <span className="inline-block w-[2px] h-[12px] bg-accent ml-0.5 align-middle" style={{animation: "blink 0.8s step-end infinite"}} />}
               </div>
             </div>
           )}
-
-          {/* Action card */}
           {step >= 4 && (
-            <div className="ml-8 bg-gradient-to-br from-accent/10 to-[#a855f7]/10 border border-accent/30 rounded-xl p-3" style={{animation: "slideInLeft 400ms ease-out"}}>
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <div className="font-display font-[600] text-[13px] leading-tight">Routing change · KBank Visa → PaymentWall</div>
-                  <div className="text-[11px] text-ink-muted mt-0.5">Scope: Thailand · Duration: 24h · Est. recovery: +6–8 pts</div>
-                </div>
-                <div className="flex gap-2 shrink-0">
-                  <button className="px-3 py-1.5 rounded-full border border-line text-[12px] font-semibold text-ink-soft">Later</button>
-                  <button className="relative px-3 py-1.5 rounded-full text-white text-[12px] font-bold overflow-hidden" style={{background: "linear-gradient(135deg, #ff8a5c, #e8471b)"}}>
-                    <span className="absolute inset-0" style={{background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)", animation: "shimmer 2s linear infinite"}} />
-                    <span className="relative">Approve</span>
-                  </button>
-                </div>
+            <div className="ml-7 bg-gradient-to-br from-accent/15 to-[#ff8a5c]/10 border border-accent/30 rounded-xl p-2.5" style={{animation: "slideInLeft 400ms ease-out"}}>
+              <div className="font-display font-[600] text-[11px] leading-tight text-white mb-1">Routing change · KBank Visa → PaymentWall</div>
+              <div className="text-[9.5px] text-white/60 leading-snug mb-2">Scope: Thailand · 24h · Est. recovery: +6–8 pts</div>
+              <div className="flex gap-1.5">
+                <button className="flex-1 px-2 py-1.5 rounded-full border border-white/15 text-[10px] font-semibold text-white/70">Later</button>
+                <button className="relative flex-1 px-2 py-1.5 rounded-full text-white text-[10px] font-bold overflow-hidden" style={{background: "linear-gradient(135deg, #ff8a5c, #e8471b)"}}>
+                  <span className="absolute inset-0" style={{background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)", animation: "shimmer 2s linear infinite"}} />
+                  <span className="relative">Approve</span>
+                </button>
               </div>
             </div>
           )}
         </div>
 
-        {/* Input */}
-        <div className="px-5 py-3 border-t border-line bg-[#eceae2] flex items-center gap-2">
-          <div className="flex-1 bg-white border border-line rounded-full px-4 py-2 text-[13px] text-ink-muted">Ask the agent…</div>
-          <button className="w-9 h-9 rounded-full flex items-center justify-center text-white" style={{background: "linear-gradient(135deg, #ff8a5c, #e8471b)"}}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 7-7 7 7M12 5v14"/></svg>
+        {/* Input bar */}
+        <div className="absolute bottom-0 left-0 right-0 px-3.5 py-3 border-t border-white/5 bg-black/40 backdrop-blur-sm flex items-center gap-2">
+          <div className="flex-1 bg-white/5 border border-white/10 rounded-full px-3 py-1.5 text-[11px] text-white/40">Ask the agent…</div>
+          <button className="w-7 h-7 rounded-full flex items-center justify-center text-white" style={{background: "linear-gradient(135deg, #ff8a5c, #e8471b)"}}>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 7-7 7 7M12 5v14"/></svg>
           </button>
         </div>
-      </div>
+      </PhoneFrame>
     </div>
   );
 }

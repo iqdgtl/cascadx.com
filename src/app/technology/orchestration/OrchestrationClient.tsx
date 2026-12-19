@@ -5,6 +5,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
+import PhoneFrame from "@/components/PhoneFrame";
 
 /* ─────────── ICONS ─────────── */
 const ArrowRight = () => (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="transition-transform duration-300 group-hover:translate-x-1"><path d="M5 12h14M13 5l7 7-7 7"/></svg>);
@@ -284,59 +285,90 @@ function FailoverTimeline() {
   );
 }
 
-/* ─────────── DASHBOARD MINI ─────────── */
+/* ─────────── DASHBOARD MINI (inside PhoneFrame) ─────────── */
 function DashboardMini() {
   const { ref, visible } = useReveal<HTMLDivElement>();
   const vol = useCountUp(1247893, visible);
-  const auth = useCountUp(871, visible); // /10 = 87.1%
+  const auth = useCountUp(871, visible);
   return (
-    <div ref={ref} className="relative max-w-[480px] mx-auto"
-      style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(20px)", transition: "opacity 800ms ease-out, transform 800ms ease-out" }}>
-      <div className="relative rounded-2xl bg-surface-el border border-line p-5 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.15)] overflow-hidden">
-        {/* Top stats */}
-        <div className="grid grid-cols-3 gap-3 mb-4">
-          {[
-            { v: `฿${(vol/1000).toFixed(0)}k`, l: "Volume today", grad: "linear-gradient(135deg, #ff8a5c, #e8471b)" },
-            { v: `${(auth/10).toFixed(1)}%`, l: "Approval rate", grad: "linear-gradient(135deg, #ff6a3d, #ffb089)" },
-            { v: "38ms", l: "Avg latency", grad: "linear-gradient(135deg, #e8471b, #ff8a5c)" },
-          ].map((s, i) => (
-            <div key={i} className="bg-white/60 rounded-lg p-3 border border-line">
-              <div className="text-[10px] uppercase tracking-[0.08em] text-ink-muted mb-1">{s.l}</div>
-              <div className="font-display font-[800] text-[18px] leading-none" style={{background: s.grad, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>{s.v}</div>
-            </div>
-          ))}
+    <div ref={ref} style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(20px)", transition: "opacity 800ms ease-out, transform 800ms ease-out" }}>
+      <PhoneFrame width={320} screenClassName="bg-[#05070a]">
+        {/* App header */}
+        <div className="px-4 pt-1 pb-3 border-b border-white/5 flex items-center justify-between">
+          <div>
+            <div className="font-display font-[700] text-[13px] text-white leading-tight">Dashboard</div>
+            <div className="text-[9.5px] text-white/50">Today · live</div>
+          </div>
+          <div className="flex items-center gap-1 px-2 py-0.5 rounded-full border border-[#4ade80]/30 bg-[#4ade80]/10">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80]" style={{animation: "orc-pulse 1.6s ease-in-out infinite"}} />
+            <span className="text-[9px] font-[600] text-[#4ade80] tracking-wide">LIVE</span>
+          </div>
         </div>
 
-        {/* Mini chart */}
-        <div className="bg-white/60 rounded-lg p-3 border border-line mb-4">
-          <div className="text-[10px] uppercase tracking-[0.08em] text-ink-muted mb-2">By acquirer · last 24h</div>
-          <div className="space-y-1.5">
+        <div className="px-3.5 py-3 space-y-3">
+          {/* Stat tiles */}
+          <div className="grid grid-cols-3 gap-2">
             {[
-              { name: "Stripe", w: 72, color: "#ff6a3d" },
-              { name: "Adyen", w: 58, color: "#ff8a5c" },
-              { name: "Xendit", w: 44, color: "#ffb089" },
-              { name: "Paymentwall", w: 36, color: "#e8471b" },
-            ].map((r, i) => (
-              <div key={i} className="flex items-center gap-2">
-                <div className="text-[10px] text-ink-soft w-20">{r.name}</div>
-                <div className="flex-1 h-2 bg-line rounded-full overflow-hidden">
-                  <div className="h-full rounded-full" style={{width: visible ? `${r.w}%` : "0%", background: r.color, transition: `width 900ms ease-out ${i * 120}ms`}} />
-                </div>
-                <div className="text-[10px] text-ink-muted font-display font-[700] w-8 text-right">{r.w}%</div>
+              { v: `฿${(vol/1000).toFixed(0)}k`, l: "Volume", grad: "linear-gradient(135deg, #ff8a5c, #e8471b)" },
+              { v: `${(auth/10).toFixed(1)}%`, l: "Approval", grad: "linear-gradient(135deg, #ff6a3d, #ffb089)" },
+              { v: "38ms", l: "Latency", grad: "linear-gradient(135deg, #e8471b, #ff8a5c)" },
+            ].map((s, i) => (
+              <div key={i} className="bg-white/5 rounded-lg p-2 border border-white/10">
+                <div className="text-[8px] uppercase tracking-[0.08em] text-white/50 mb-0.5">{s.l}</div>
+                <div className="font-display font-[800] text-[14px] leading-none" style={{background: s.grad, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>{s.v}</div>
               </div>
             ))}
           </div>
-        </div>
 
-        {/* Reconciliation chip */}
-        <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#4ade80]/10 border border-[#4ade80]/25">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80]" style={{animation: "orc-pulse 1.6s ease-in-out infinite"}} />
-            <span className="text-[11px] text-ink font-display font-[600]">All providers reconciled</span>
+          {/* Acquirers */}
+          <div className="bg-white/5 rounded-lg p-2.5 border border-white/10">
+            <div className="text-[9px] uppercase tracking-[0.08em] text-white/50 mb-2">By acquirer · 24h</div>
+            <div className="space-y-1.5">
+              {[
+                { name: "Stripe", w: 72, color: "#ff6a3d" },
+                { name: "Adyen", w: 58, color: "#ff8a5c" },
+                { name: "Xendit", w: 44, color: "#ffb089" },
+                { name: "Paymentwall", w: 36, color: "#e8471b" },
+              ].map((r, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <div className="text-[9px] text-white/70 w-16 shrink-0">{r.name}</div>
+                  <div className="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                    <div className="h-full rounded-full" style={{width: visible ? `${r.w}%` : "0%", background: r.color, transition: `width 900ms ease-out ${i * 120}ms`}} />
+                  </div>
+                  <div className="text-[9px] text-white/50 font-display font-[700] w-6 text-right">{r.w}%</div>
+                </div>
+              ))}
+            </div>
           </div>
-          <span className="text-[10px] text-ink-muted">2 min ago</span>
+
+          {/* Reconciliation chip */}
+          <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#4ade80]/10 border border-[#4ade80]/25">
+            <div className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80]" style={{animation: "orc-pulse 1.6s ease-in-out infinite"}} />
+              <span className="text-[10px] text-white font-display font-[600]">All reconciled</span>
+            </div>
+            <span className="text-[9px] text-white/50">2 min</span>
+          </div>
+
+          {/* Mini sparkline */}
+          <div className="bg-white/5 rounded-lg p-2.5 border border-white/10">
+            <div className="flex items-center justify-between mb-1.5">
+              <div className="text-[9px] uppercase tracking-[0.08em] text-white/50">Approvals · 60m</div>
+              <div className="text-[10px] font-display font-[700]" style={{background: "linear-gradient(90deg, #ff8a5c, #e8471b)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>↑ 2.4%</div>
+            </div>
+            <svg viewBox="0 0 240 48" className="w-full h-auto">
+              <defs>
+                <linearGradient id="sparkFill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stopColor="#ff6a3d" stopOpacity="0.5" />
+                  <stop offset="100%" stopColor="#ff6a3d" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M0 30 Q 30 22 50 24 T 100 20 T 150 14 T 200 18 T 240 10 L 240 48 L 0 48 Z" fill="url(#sparkFill)" />
+              <path d="M0 30 Q 30 22 50 24 T 100 20 T 150 14 T 200 18 T 240 10" fill="none" stroke="#ff6a3d" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          </div>
         </div>
-      </div>
+      </PhoneFrame>
     </div>
   );
 }
