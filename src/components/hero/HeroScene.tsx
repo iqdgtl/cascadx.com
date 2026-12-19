@@ -57,12 +57,91 @@ const FW = 248;
 const FH = 515;
 
 function PremiumIPhone() {
+  const DEPTH = 14;  // phone thickness (px)
+  const sideGrad = `linear-gradient(180deg,
+    #7a6648 0%, #b4a083 8%, #e8d9c2 20%, #c9b595 50%, #a08c70 80%, #b4a083 92%, #7a6648 100%
+  )`;
+  const edgeHighlight = `linear-gradient(90deg,
+    rgba(0,0,0,0.4) 0%, rgba(255,255,255,0.3) 15%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0.3) 85%, rgba(0,0,0,0.4) 100%
+  )`;
   return (
     <div style={{
       position: "relative",
       width: `${FW}px`,
       height: `${FH}px`,
+      transformStyle: "preserve-3d",
     }}>
+      {/* ── 3D SIDE FACES — real metallic edges revealed on rotation ── */}
+      {/* Right side (visible when phone rotates left / ry negative) */}
+      <div aria-hidden="true" style={{
+        position: "absolute",
+        top: 0,
+        right: 0,
+        width: `${DEPTH}px`,
+        height: `${FH}px`,
+        transformOrigin: "left center",
+        transform: `translateZ(-${DEPTH/2}px) rotateY(90deg)`,
+        background: sideGrad,
+        borderRadius: "0 50px 50px 0",
+        boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.15)",
+      }}>
+        <div style={{
+          position: "absolute",
+          inset: 0,
+          background: edgeHighlight,
+          opacity: 0.4,
+          borderRadius: "inherit",
+        }} />
+      </div>
+      {/* Left side (visible when phone rotates right) */}
+      <div aria-hidden="true" style={{
+        position: "absolute",
+        top: 0,
+        left: 0,
+        width: `${DEPTH}px`,
+        height: `${FH}px`,
+        transformOrigin: "right center",
+        transform: `translateZ(-${DEPTH/2}px) rotateY(-90deg)`,
+        background: sideGrad,
+        borderRadius: "50px 0 0 50px",
+        boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.15)",
+      }}>
+        <div style={{
+          position: "absolute",
+          inset: 0,
+          background: edgeHighlight,
+          opacity: 0.4,
+          borderRadius: "inherit",
+        }} />
+      </div>
+      {/* Top edge */}
+      <div aria-hidden="true" style={{
+        position: "absolute",
+        top: 0,
+        left: 0,
+        right: 0,
+        height: `${DEPTH}px`,
+        transformOrigin: "center bottom",
+        transform: `translateZ(-${DEPTH/2}px) rotateX(-90deg)`,
+        background: `linear-gradient(90deg,
+          #7a6648 0%, #b4a083 10%, #e8d9c2 50%, #b4a083 90%, #7a6648 100%
+        )`,
+        borderRadius: `${DEPTH}px ${DEPTH}px 0 0`,
+      }} />
+      {/* Bottom edge */}
+      <div aria-hidden="true" style={{
+        position: "absolute",
+        bottom: 0,
+        left: 0,
+        right: 0,
+        height: `${DEPTH}px`,
+        transformOrigin: "center top",
+        transform: `translateZ(-${DEPTH/2}px) rotateX(90deg)`,
+        background: `linear-gradient(90deg,
+          #7a6648 0%, #b4a083 10%, #d4c2a3 50%, #b4a083 90%, #7a6648 100%
+        )`,
+        borderRadius: `0 0 ${DEPTH}px ${DEPTH}px`,
+      }} />
       {/* ── Titanium frame (warm gold, matches site brand) ─ */}
       <div style={{
         position: "absolute",
@@ -285,10 +364,10 @@ export default function HeroScene() {
       const cy = rect.top + rect.height / 2;
       const dx = (e.clientX - cx) / rect.width;
       const dy = (e.clientY - cy) / rect.height;
-      const limit = 22;
+      const limit = 30;
       setMouseTilt({
-        rx: Math.max(-limit, Math.min(limit, -dy * 24)),
-        ry: Math.max(-limit, Math.min(limit, dx * 32)),
+        rx: Math.max(-limit, Math.min(limit, -dy * 30)),
+        ry: Math.max(-limit, Math.min(limit, dx * 45)),
       });
     };
     const handleLeave = () => setMouseTilt(null);
@@ -318,10 +397,10 @@ export default function HeroScene() {
           100% { transform: translateX(380%)  skewX(-18deg); }
         }
         @keyframes hero-phone-float {
-          0%, 100% { transform: translate(-50%, calc(-50% + var(--phone-y, -30px))) rotateY(-20deg) rotateZ(-1.5deg) rotateX(2deg); }
-          25%      { transform: translate(-50%, calc(-50% + var(--phone-y, -33px))) rotateY(-5deg)  rotateZ(0deg)    rotateX(0deg); }
-          50%      { transform: translate(-50%, calc(-50% + var(--phone-y, -35px))) rotateY(20deg)  rotateZ(1.5deg)  rotateX(-2deg); }
-          75%      { transform: translate(-50%, calc(-50% + var(--phone-y, -33px))) rotateY(5deg)   rotateZ(0deg)    rotateX(0deg); }
+          0%, 100% { transform: translate(-50%, calc(-50% + var(--phone-y, -30px))) rotateY(-28deg) rotateZ(-2deg) rotateX(3deg); }
+          20%      { transform: translate(-50%, calc(-50% + var(--phone-y, -32px))) rotateY(-14deg) rotateZ(-1deg) rotateX(1deg); }
+          50%      { transform: translate(-50%, calc(-50% + var(--phone-y, -36px))) rotateY(28deg)  rotateZ(2deg)  rotateX(-3deg); }
+          80%      { transform: translate(-50%, calc(-50% + var(--phone-y, -32px))) rotateY(14deg)  rotateZ(1deg)  rotateX(-1deg); }
         }
         @keyframes hero-aurora-1 {
           0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
@@ -389,7 +468,7 @@ export default function HeroScene() {
           : "translate(-50%, calc(-50% + var(--phone-y, -30px)))",
         transformStyle: "preserve-3d",
         transition: mouseTilt ? "transform 200ms ease-out" : "transform 600ms ease-out",
-        animation: mouseTilt ? undefined : "hero-phone-float 9s ease-in-out infinite",
+        animation: mouseTilt ? undefined : "hero-phone-float 8s cubic-bezier(0.65, 0, 0.35, 1) infinite",
         zIndex: 10,
       }} className="hero-phone-wrap">
         {/* Ground shadow */}

@@ -64,10 +64,10 @@ export default function PhoneFrame({
       const cy = rect.top + rect.height / 2;
       const dx = (e.clientX - cx) / rect.width;
       const dy = (e.clientY - cy) / rect.height;
-      const limit = 22;
+      const limit = 30;
       setMouseTilt({
-        rx: Math.max(-limit, Math.min(limit, -dy * 24)),
-        ry: Math.max(-limit, Math.min(limit, dx * 32)),
+        rx: Math.max(-limit, Math.min(limit, -dy * 30)),
+        ry: Math.max(-limit, Math.min(limit, dx * 45)),
       });
     };
     const handleLeave = () => setMouseTilt(null);
@@ -90,10 +90,10 @@ export default function PhoneFrame({
       {/* Global phone keyframes (scoped per-instance by unique name OK since all share) */}
       <style jsx global>{`
         @keyframes phone-float {
-          0%, 100% { transform: rotateY(-20deg) rotateZ(-1.5deg) rotateX(2deg)  translateY(0); }
-          25%      { transform: rotateY(-5deg)  rotateZ(0deg)    rotateX(0deg)  translateY(-6px); }
-          50%      { transform: rotateY(20deg)  rotateZ(1.5deg)  rotateX(-2deg) translateY(-10px); }
-          75%      { transform: rotateY(5deg)   rotateZ(0deg)    rotateX(0deg)  translateY(-6px); }
+          0%, 100% { transform: rotateY(-28deg) rotateZ(-2deg) rotateX(3deg)  translateY(0); }
+          20%      { transform: rotateY(-14deg) rotateZ(-1deg) rotateX(1deg)  translateY(-6px); }
+          50%      { transform: rotateY(28deg)  rotateZ(2deg)  rotateX(-3deg) translateY(-10px); }
+          80%      { transform: rotateY(14deg)  rotateZ(1deg)  rotateX(-1deg) translateY(-6px); }
         }
         @keyframes phone-aurora {
           0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
