@@ -285,10 +285,10 @@ export default function HeroScene() {
       const cy = rect.top + rect.height / 2;
       const dx = (e.clientX - cx) / rect.width;
       const dy = (e.clientY - cy) / rect.height;
-      const limit = 12;
+      const limit = 22;
       setMouseTilt({
-        rx: Math.max(-limit, Math.min(limit, -dy * 18)),
-        ry: Math.max(-limit, Math.min(limit, dx * 20)),
+        rx: Math.max(-limit, Math.min(limit, -dy * 24)),
+        ry: Math.max(-limit, Math.min(limit, dx * 32)),
       });
     };
     const handleLeave = () => setMouseTilt(null);
@@ -309,7 +309,7 @@ export default function HeroScene() {
     <div
       ref={sceneRef}
       className="hero-scene"
-      style={{ position: "relative", width: "100%", height: "100%", minHeight: "530px", perspective: "1800px" }}
+      style={{ position: "relative", width: "100%", height: "100%", minHeight: "530px", perspective: "1400px" }}
     >
       {/* Local keyframes */}
       <style jsx global>{`
@@ -318,8 +318,10 @@ export default function HeroScene() {
           100% { transform: translateX(380%)  skewX(-18deg); }
         }
         @keyframes hero-phone-float {
-          0%, 100% { transform: translate(-50%, calc(-50% + var(--phone-y, -30px))) rotateY(-6deg) rotateZ(-1deg); }
-          50%      { transform: translate(-50%, calc(-50% + var(--phone-y, -30px))) rotateY(6deg)  rotateZ(1deg); }
+          0%, 100% { transform: translate(-50%, calc(-50% + var(--phone-y, -30px))) rotateY(-20deg) rotateZ(-1.5deg) rotateX(2deg); }
+          25%      { transform: translate(-50%, calc(-50% + var(--phone-y, -33px))) rotateY(-5deg)  rotateZ(0deg)    rotateX(0deg); }
+          50%      { transform: translate(-50%, calc(-50% + var(--phone-y, -35px))) rotateY(20deg)  rotateZ(1.5deg)  rotateX(-2deg); }
+          75%      { transform: translate(-50%, calc(-50% + var(--phone-y, -33px))) rotateY(5deg)   rotateZ(0deg)    rotateX(0deg); }
         }
         @keyframes hero-aurora-1 {
           0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
@@ -387,7 +389,7 @@ export default function HeroScene() {
           : "translate(-50%, calc(-50% + var(--phone-y, -30px)))",
         transformStyle: "preserve-3d",
         transition: mouseTilt ? "transform 200ms ease-out" : "transform 600ms ease-out",
-        animation: mouseTilt ? undefined : "hero-phone-float 10s ease-in-out infinite",
+        animation: mouseTilt ? undefined : "hero-phone-float 9s ease-in-out infinite",
         zIndex: 10,
       }} className="hero-phone-wrap">
         {/* Ground shadow */}
